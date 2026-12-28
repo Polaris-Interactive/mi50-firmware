@@ -1,0 +1,12 @@
+{
+  "model": "glimmer",
+  "quant": "UD-Q4_K_XL",
+  "weights": [
+    "Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf"
+  ],
+  "slots": 1,
+  "context": 106496,
+  "draft_method": "dflash2",
+  "draft_depth": 15,
+  "draft_file": "dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf"
+}

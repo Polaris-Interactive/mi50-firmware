@@ -1,0 +1,20 @@
+fit: weights 14.9 GB + buffers 2.3 GB + KV 13 KiB a token x 106496 tokens: 18.6 of 34.3 GB free (most that fits: --ctx 1283072)
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Radeon Graphics, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+load: setting token '<|message|>' (200023) attribute to USER_DEFINED (16), old attributes: 8
+load: setting token '<|start|>' (200022) attribute to USER_DEFINED (16), old attributes: 8
+weights: 417 matrices + 313 arrays, 14.92 GB on the device, 10.6 s
+g9-server: Muse Glimmer: 97 MB a checkpoint
+g9-server: warm-up 2.69 s (--no-warmup skips)
+g9-server: VRAM 17.6 of 34.3 GB in use
+g9-server: Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf on http://127.0.0.1:18977 (ctx 106496 a slot, 1 slots, mtp 0)
+g9-server: slot 0: waited 0.00 s, read 0.85 s, wrote 4.58 s: prompt 184 (0 reused), 160 generated (length), 34.9 tok/s, plain, 159 cycles (0.00 drafts accepted a cycle)
+g9-server: slot 0: waited 0.00 s, read 1.00 s, wrote 4.58 s: prompt 195 (0 reused), 160 generated (length), 34.9 tok/s, plain, 159 cycles (0.00 drafts accepted a cycle)
+g9-server: slot 0: waited 0.00 s, read 0.84 s, wrote 4.58 s: prompt 180 (0 reused), 160 generated (length), 34.9 tok/s, plain, 159 cycles (0.00 drafts accepted a cycle)
+g9-server: slot 0: waited 0.00 s, read 0.85 s, wrote 4.58 s: prompt 184 (0 reused), 160 generated (length), 34.9 tok/s, plain, 159 cycles (0.00 drafts accepted a cycle)
+g9-server: slot 0: waited 0.00 s, read 0.99 s, wrote 4.52 s: prompt 195 (0 reused), 160 generated (length), 35.4 tok/s, plain, 159 cycles (0.00 drafts accepted a cycle)
+g9-server: slot 0: waited 0.00 s, read 108.56 s, wrote 5.13 s: prompt 25647 (0 reused), 160 generated (length), 31.2 tok/s, plain, 159 cycles (0.00 drafts accepted a cycle)
+g9-server: Muse Glimmer: the shared prefix is 151 tokens, but the sliding-window layers hold positions from 23247 only (rewind >= 25294) and no checkpoint is shorter: the prompt is read again from the start
+g9-server: slot 0: waited 0.00 s, read 391.44 s, wrote 6.00 s: prompt 76543 (0 reused), 160 generated (length), 26.7 tok/s, plain, 159 cycles (0.00 drafts accepted a cycle)
+g9-server: stopping: 0 requests running, up to 8 s to finish
+g9-server: stopped

@@ -1,0 +1,31 @@
+{
+  "gpu": {
+    "card": 1,
+    "pci_slot": "0000:08:00.0",
+    "driver": "amdgpu",
+    "vram_total_bytes": 34342961152,
+    "power_cap_w": 150.0,
+    "hwmon": "/sys/class/drm/card1/device/hwmon/hwmon2",
+    "vendor": "0x1002",
+    "device": "0x66a1",
+    "revision": "0x01",
+    "subsystem_vendor": "0x1002",
+    "subsystem_device": "0x0834",
+    "product_name": "Radeon Instinct MI50 32GB",
+    "product_number": "102-D16317-11",
+    "unique_id": "4116582172e62126",
+    "vbios_version": "113-D1631711-100",
+    "current_link_speed": "16.0 GT/s PCIe",
+    "current_link_width": "16",
+    "max_link_speed": "16.0 GT/s PCIe",
+    "max_link_width": "16"
+  },
+  "telemetry": {
+    "samples": 10,
+    "energy_j": 38.01300649042241,
+    "energy_coverage_s": 2.0006845521274954,
+    "peak_junction_c": 37.0,
+    "peak_vram_bytes": 30216048640
+  },
+  "type": "passive"
+}

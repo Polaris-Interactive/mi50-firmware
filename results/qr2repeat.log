@@ -1,0 +1,29 @@
+g9-server: MTP head: built-in | depth 2 (--mtp), gap 0 (off), draft vocab 0 (full)
+fit: weights 26.7 GB + buffers 2.5 GB + KV 26 KiB a token x 114688 tokens: 32.2 of 34.3 GB free (most that fits: --ctx 196608)
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Radeon Graphics, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+g9: no tune table loaded (built-in kernel choices)
+weights: 574 matrices + 336 arrays, 26.70 GB on the device, 10.2 s
+qwen4: n-gram table /srv/models/Qwen4-35B-A3B-GGUF/UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00001-of-00002.gguf, 15.36 GB (host mmap)
+qwen35: MTP head: built-in
+g9-server: warm-up prefill 0.76 s (G9_WARMUP=0 skips)
+g9-server: VRAM 31.5 of 34.3 GB in use
+g9-server: Qwen4-35B-A3B-UD-Q5_K_M-00001-of-00002.gguf on http://127.0.0.1:18976 (ctx 114688 a slot, 1 slots, mtp 2)
+qwen35: draft head: ids below 98304 and the special tokens' rows 248000 .. 248127
+g9-server: slot 0: waited 0.01 s, read 56.73 s, wrote 1.10 s: prompt 98451 (0 reused), 160 generated (length), 145.8 tok/s, greedy, 63 MTP cycles (1.52 drafts accepted a cycle)
+g9-server: slot 0 reads 98435 of 98435 tokens: the prompt differs from slot 0's chat (98610 tokens) from token 24 on
+g9-server: slot 0: waited 0.00 s, read 56.89 s, wrote 1.32 s: prompt 98435 (0 reused), 160 generated (length), 121.1 tok/s, greedy, 91 MTP cycles (0.76 drafts accepted a cycle)
+g9-server: slot 0 reads 98438 of 98438 tokens: the prompt differs from slot 0's chat (98594 tokens) from token 24 on
+g9-server: slot 0: waited 0.00 s, read 56.91 s, wrote 1.23 s: prompt 98438 (0 reused), 160 generated (length), 130.4 tok/s, greedy, 81 MTP cycles (0.96 drafts accepted a cycle)
+g9-server: slot 0 reads 98451 of 98451 tokens: the prompt differs from slot 0's chat (98597 tokens) from token 24 on
+g9-server: slot 0: waited 0.00 s, read 56.91 s, wrote 1.17 s: prompt 98451 (0 reused), 160 generated (length), 136.7 tok/s, greedy, 69 MTP cycles (1.32 drafts accepted a cycle)
+g9-server: slot 0 reads 32835 of 32835 tokens: the prompt differs from slot 0's chat (98610 tokens) from token 18 on
+g9-server: slot 0: waited 0.00 s, read 18.53 s, wrote 1.12 s: prompt 32835 (0 reused), 160 generated (length), 142.6 tok/s, greedy, 68 MTP cycles (1.34 drafts accepted a cycle)
+g9-server: slot 0 reads 32819 of 32819 tokens: the prompt differs from slot 0's chat (32994 tokens) from token 24 on
+g9-server: slot 0: waited 0.00 s, read 18.52 s, wrote 1.17 s: prompt 32819 (0 reused), 160 generated (length), 136.5 tok/s, greedy, 73 MTP cycles (1.18 drafts accepted a cycle)
+g9-server: slot 0 reads 32822 of 32822 tokens: the prompt differs from slot 0's chat (32978 tokens) from token 24 on
+g9-server: slot 0: waited 0.00 s, read 18.54 s, wrote 1.12 s: prompt 32822 (0 reused), 160 generated (length), 142.6 tok/s, greedy, 69 MTP cycles (1.30 drafts accepted a cycle)
+g9-server: slot 0 reads 32835 of 32835 tokens: the prompt differs from slot 0's chat (32981 tokens) from token 24 on
+g9-server: slot 0: waited 0.00 s, read 18.53 s, wrote 1.18 s: prompt 32835 (0 reused), 160 generated (length), 135.4 tok/s, greedy, 78 MTP cycles (1.04 drafts accepted a cycle)
+g9-server: stopping: 0 requests running, up to 8 s to finish
+g9-server: stopped

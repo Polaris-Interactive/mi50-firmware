@@ -1,0 +1,13 @@
+{
+  "model": "qwen4",
+  "quant": "UD-Q5_K_M",
+  "weights": [
+    "/srv/models/Qwen4-35B-A3B-GGUF/UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00001-of-00002.gguf",
+    "/srv/models/Qwen4-35B-A3B-GGUF/UD-Q5_K_M/Qwen4-35B-A3B-UD-Q5_K_M-00002-of-00002.gguf"
+  ],
+  "cpu_embedding": true,
+  "slots": 1,
+  "context": 114688,
+  "draft_method": "mtp",
+  "draft_depth": 2
+}
