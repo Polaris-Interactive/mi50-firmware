@@ -1,0 +1,61 @@
+"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }

@@ -83,7 +83,15 @@ def _consume(response, start, timeout):
 
 
 def complete(
-    base_url, model, messages, max_tokens, *, api_key=None, timeout=900, extra=None
+    base_url,
+    model,
+    messages,
+    max_tokens,
+    *,
+    api_key=None,
+    timeout=900,
+    extra=None,
+    session_headers=None,
 ) -> dict:
     """Measure first and last output from request start, including queue time."""
     body = dict(model=model, messages=messages, max_tokens=max_tokens)
@@ -95,6 +103,10 @@ def complete(
         json.dumps(body).encode(),
         {"Content-Type": "application/json", "Accept": "text/event-stream"},
     )
+    for name, value in (session_headers or {}).items():
+        if name.lower() not in ("x-session-id", "x-ruby-session"):
+            raise ValueError("Unsupported session header")
+        request.add_unredirected_header(name, value)
     if api_key:
         request.add_unredirected_header("Authorization", f"Bearer {api_key}")
     start = time.monotonic()

@@ -1,0 +1,12 @@
+bin 8e1c967470d79e5e1df06de124e30e01b9bad94886337140a72bf43c3d14208e
+prefill 14 tokens 0.26 s (54.2 tok/s)   decode 256 tokens 4.24 s (60.4 tok/s)
+spec: 57 passes, 813 drafts, 199 accepted (4.49 tokens a pass); lookup 0 passes 0 kept, DFlash-2 56 passes 199 kept (9.87 ms a draft)
+pair 8e1c967470d79e5e1df06de124e30e01b9bad94886337140a72bf43c3d14208e
+prefill 14 tokens 0.47 s (29.7 tok/s)   decode 256 tokens 3.77 s (67.9 tok/s)
+spec: 57 passes, 813 drafts, 199 accepted (4.49 tokens a pass); lookup 0 passes 0 kept, DFlash-2 56 passes 199 kept (9.09 ms a draft)
+reduce 8e1c967470d79e5e1df06de124e30e01b9bad94886337140a72bf43c3d14208e
+prefill 14 tokens 0.29 s (48.4 tok/s)   decode 256 tokens 4.18 s (61.2 tok/s)
+spec: 57 passes, 813 drafts, 199 accepted (4.49 tokens a pass); lookup 0 passes 0 kept, DFlash-2 56 passes 199 kept (9.83 ms a draft)
+both 8e1c967470d79e5e1df06de124e30e01b9bad94886337140a72bf43c3d14208e
+prefill 14 tokens 0.46 s (30.4 tok/s)   decode 256 tokens 3.69 s (69.4 tok/s)
+spec: 57 passes, 813 drafts, 199 accepted (4.49 tokens a pass); lookup 0 passes 0 kept, DFlash-2 56 passes 199 kept (8.96 ms a draft)

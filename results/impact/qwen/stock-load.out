@@ -1,0 +1,42 @@
+"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairs

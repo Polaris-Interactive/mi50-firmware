@@ -1,0 +1,5 @@
+blk.0.ffn_down.weight 19968 6656 1526085728
+blk.0.ffn_gate.weight 6656 19968 1600845920
+blk.0.attn_gate.weight 6656 4096 1750446176
+blk.0.attn_k.weight 6656 256 1765781600
+blk.0.attn_output.weight 4096 6656 1766740064

@@ -1,0 +1,17 @@
+trial,depth,order,turns,passed,changed_answers,changed_responses,followup_cache_tokens,followup_median_ttft_s,total_request_s,peak_junction_c,peak_vram_bytes
+glimmer-1,0,grouped,4,4,0,0,2122,0.4065,21.482,,
+glimmer-1,0,interleaved,4,4,0,2,0,4.2591,30.577,,
+glimmer-2,0,grouped,4,4,0,0,2122,0.4497,22.116,,
+glimmer-2,0,interleaved,4,4,0,0,2122,0.3937,22.204,,
+qwen4-1,0,grouped,4,4,0,0,1505,0.0904,7.817,,
+qwen4-1,0,interleaved,4,4,0,1,0,0.4001,8.03,,
+qwen4-2,0,grouped,4,4,0,0,1505,0.0752,7.477,,
+qwen4-2,0,interleaved,4,4,0,0,1505,0.1115,7.583,,
+glimmer-1,8192,grouped,4,4,0,0,19562,0.4725,107.514,85.0,19713753088
+glimmer-1,8192,interleaved,4,4,0,1,0,39.0181,185.107,85.0,19713622016
+glimmer-2,8192,grouped,4,4,0,0,19562,0.4791,108.976,85.0,21459025920
+glimmer-2,8192,interleaved,4,4,0,0,19562,0.6843,110.836,84.0,21606088704
+qwen4-1,8192,grouped,4,4,0,0,17187,0.0805,12.346,68.0,29453762560
+qwen4-1,8192,interleaved,4,4,0,2,0,4.2868,20.871,75.0,29464088576
+qwen4-2,8192,grouped,4,4,0,0,17187,0.0732,12.23,69.0,33666736128
+qwen4-2,8192,interleaved,4,4,0,0,17187,0.0761,12.425,71.0,33666551808

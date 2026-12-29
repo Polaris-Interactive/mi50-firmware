@@ -1,0 +1,4 @@
+{"agent": 0, "cached_tokens_delta": 0, "prompt_tokens_delta": 0, "run": 0, "same_answer": true, "same_response": true, "task": "repo", "ttft_s_delta": 0.2512190188281238, "turn": 1, "wall_s_delta": 0.18154149199835956}
+{"agent": 0, "cached_tokens_delta": -8764, "prompt_tokens_delta": 0, "run": 0, "same_answer": true, "same_response": false, "task": "repo", "ttft_s_delta": 4.298974262783304, "turn": 2, "wall_s_delta": 4.296837399015203}
+{"agent": 1, "cached_tokens_delta": 0, "prompt_tokens_delta": 0, "run": 0, "same_answer": true, "same_response": true, "task": "edit", "ttft_s_delta": -0.01907140715047717, "turn": 1, "wall_s_delta": -0.059788857121020555}
+{"agent": 1, "cached_tokens_delta": -8423, "prompt_tokens_delta": 0, "run": 0, "same_answer": true, "same_response": false, "task": "edit", "ttft_s_delta": 4.113632432883605, "turn": 2, "wall_s_delta": 4.106567085022107}

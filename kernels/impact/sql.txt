@@ -1,0 +1,2 @@
+Show how to implement idempotent billing in PostgreSQL. Include a schema and transaction.
+

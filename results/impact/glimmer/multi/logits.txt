@@ -1,0 +1,12 @@
+bin 8
+check-n: 0 of 8 columns differ
+721d500ac0f11af998b9a1509401440b68eb7e08a292864e69c78e8a50eb033b  logit/bin.8.bin
+wide 8
+check-n: 0 of 8 columns differ
+721d500ac0f11af998b9a1509401440b68eb7e08a292864e69c78e8a50eb033b  logit/wide.8.bin
+bin 16
+check-n: 0 of 16 columns differ
+3ca5974c949fa19b8630da9770c7afe2097a0fda096d337227d8b351cd13524f  logit/bin.16.bin
+wide 16
+check-n: 0 of 16 columns differ
+3ca5974c949fa19b8630da9770c7afe2097a0fda096d337227d8b351cd13524f  logit/wide.16.bin

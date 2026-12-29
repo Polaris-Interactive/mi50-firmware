@@ -1,0 +1,2701 @@
+"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairs"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairs"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairs"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairs"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairsdef merge_ranges(ranges):
+    """Merge a list of half-open intervals [start, end) into disjoint sorted intervals.
+
+    Touching intervals (e.g. [1,3) and [3,5)) are merged.
+    Reversed intervals (start > end) raise ValueError.
+    Empty intervals (start == end) are omitted.
+    """
+    if not ranges:
+        return []
+
+    for start, end in ranges:
+        if start > end:
+            raise ValueError(f"Reversed interval: [{start}, {end})")
+
+    non_empty = [(s, e) for s, e in ranges if s < e]
+
+    if not non_empty:
+        return []
+
+    non_empty.sort()
+
+    merged = [list(non_empty[0])]
+    for start, end in non_empty[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return [(s, e) for s, e in merged]
+
+
+assert merge_ranges([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+assert merge_ranges([(1, 4), (4, 7), (7, 10)]) == [(1, 10)]
+assert merge_ranges([(5, 5), (2, 4), (1, 2)]) == [(1, 4)]def merge_ranges(ranges):
+    """Merge a list of half-open intervals [start, end) into disjoint sorted intervals.
+
+    Touching intervals (e.g. [1,3) and [3,5)) are merged.
+    Reversed intervals (start > end) raise ValueError.
+    Empty intervals (start == end) are omitted.
+    """
+    if not ranges:
+        return []
+
+    for start, end in ranges:
+        if start > end:
+            raise ValueError(f"Reversed interval: [{start}, {end})")
+
+    non_empty = [(s, e) for s, e in ranges if s < e]
+
+    if not non_empty:
+        return []
+
+    non_empty.sort()
+
+    merged = [list(non_empty[0])]
+    for start, end in non_empty[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return [(s, e) for s, e in merged]
+
+
+assert merge_ranges([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+assert merge_ranges([(1, 4), (4, 7), (7, 10)]) == [(1, 10)]
+assert merge_ranges([(5, 5), (2, 4), (1, 2)]) == [(1, 4)]def merge_ranges(ranges):
+    """Merge a list of half-open intervals [start, end) into disjoint sorted intervals.
+
+    Touching intervals (e.g. [1,3) and [3,5)) are merged.
+    Reversed intervals (start > end) raise ValueError.
+    Empty intervals (start == end) are omitted.
+    """
+    if not ranges:
+        return []
+
+    for start, end in ranges:
+        if start > end:
+            raise ValueError(f"Reversed interval: [{start}, {end})")
+
+    non_empty = [(s, e) for s, e in ranges if s < e]
+
+    if not non_empty:
+        return []
+
+    non_empty.sort()
+
+    merged = [list(non_empty[0])]
+    for start, end in non_empty[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return [(s, e) for s, e in merged]
+
+
+assert merge_ranges([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+assert merge_ranges([(1, 4), (4, 7), (7, 10)]) == [(1, 10)]
+assert merge_ranges([(5, 5), (2, 4), (1, 2)]) == [(1, 4)]def merge_ranges(ranges):
+    """Merge a list of half-open intervals [start, end) into disjoint sorted intervals.
+
+    Touching intervals (e.g. [1,3) and [3,5)) are merged.
+    Reversed intervals (start > end) raise ValueError.
+    Empty intervals (start == end) are omitted.
+    """
+    if not ranges:
+        return []
+
+    for start, end in ranges:
+        if start > end:
+            raise ValueError(f"Reversed interval: [{start}, {end})")
+
+    non_empty = [(s, e) for s, e in ranges if s < e]
+
+    if not non_empty:
+        return []
+
+    non_empty.sort()
+
+    merged = [list(non_empty[0])]
+    for start, end in non_empty[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return [(s, e) for s, e in merged]
+
+
+assert merge_ranges([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+assert merge_ranges([(1, 4), (4, 7), (7, 10)]) == [(1, 10)]
+assert merge_ranges([(5, 5), (2, 4), (1, 2)]) == [(1, 4)]def merge_ranges(ranges):
+    """Merge a list of half-open intervals [start, end) into disjoint sorted intervals.
+
+    Touching intervals (e.g. [1,3) and [3,5)) are merged.
+    Reversed intervals (start > end) raise ValueError.
+    Empty intervals (start == end) are omitted.
+    """
+    if not ranges:
+        return []
+
+    for start, end in ranges:
+        if start > end:
+            raise ValueError(f"Reversed interval: [{start}, {end})")
+
+    non_empty = [(s, e) for s, e in ranges if s < e]
+
+    if not non_empty:
+        return []
+
+    non_empty.sort()
+
+    merged = [list(non_empty[0])]
+    for start, end in non_empty[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return [(s, e) for s, e in merged]
+
+
+assert merge_ranges([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+assert merge_ranges([(1, 4), (4, 7), (7, 10)]) == [(1, 10)]
+assert merge_ranges([(5, 5), (2, 4), (1, 2)]) == [(1, 4)]"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairs"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairs"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairs"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairs"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairsdef merge_ranges(ranges):
+    """Merge a list of half-open intervals [start, end) into disjoint sorted intervals.
+
+    Touching intervals (e.g. [1,3) and [3,5)) are merged.
+    Reversed intervals (start > end) raise ValueError.
+    Empty intervals (start == end) are omitted.
+    """
+    if not ranges:
+        return []
+
+    for start, end in ranges:
+        if start > end:
+            raise ValueError(f"Reversed interval: [{start}, {end})")
+
+    non_empty = [(s, e) for s, e in ranges if s < e]
+
+    if not non_empty:
+        return []
+
+    non_empty.sort()
+
+    merged = [list(non_empty[0])]
+    for start, end in non_empty[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return [(s, e) for s, e in merged]
+
+
+assert merge_ranges([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+assert merge_ranges([(1, 4), (4, 7), (7, 10)]) == [(1, 10)]
+assert merge_ranges([(5, 5), (2, 4), (1, 2)]) == [(1, 4)]def merge_ranges(ranges):
+    """Merge a list of half-open intervals [start, end) into disjoint sorted intervals.
+
+    Touching intervals (e.g. [1,3) and [3,5)) are merged.
+    Reversed intervals (start > end) raise ValueError.
+    Empty intervals (start == end) are omitted.
+    """
+    if not ranges:
+        return []
+
+    for start, end in ranges:
+        if start > end:
+            raise ValueError(f"Reversed interval: [{start}, {end})")
+
+    non_empty = [(s, e) for s, e in ranges if s < e]
+
+    if not non_empty:
+        return []
+
+    non_empty.sort()
+
+    merged = [list(non_empty[0])]
+    for start, end in non_empty[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return [(s, e) for s, e in merged]
+
+
+assert merge_ranges([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+assert merge_ranges([(1, 4), (4, 7), (7, 10)]) == [(1, 10)]
+assert merge_ranges([(5, 5), (2, 4), (1, 2)]) == [(1, 4)]def merge_ranges(ranges):
+    """Merge a list of half-open intervals [start, end) into disjoint sorted intervals.
+
+    Touching intervals (e.g. [1,3) and [3,5)) are merged.
+    Reversed intervals (start > end) raise ValueError.
+    Empty intervals (start == end) are omitted.
+    """
+    if not ranges:
+        return []
+
+    for start, end in ranges:
+        if start > end:
+            raise ValueError(f"Reversed interval: [{start}, {end})")
+
+    non_empty = [(s, e) for s, e in ranges if s < e]
+
+    if not non_empty:
+        return []
+
+    non_empty.sort()
+
+    merged = [list(non_empty[0])]
+    for start, end in non_empty[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return [(s, e) for s, e in merged]
+
+
+assert merge_ranges([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+assert merge_ranges([(1, 4), (4, 7), (7, 10)]) == [(1, 10)]
+assert merge_ranges([(5, 5), (2, 4), (1, 2)]) == [(1, 4)]def merge_ranges(ranges):
+    """Merge a list of half-open intervals [start, end) into disjoint sorted intervals.
+
+    Touching intervals (e.g. [1,3) and [3,5)) are merged.
+    Reversed intervals (start > end) raise ValueError.
+    Empty intervals (start == end) are omitted.
+    """
+    if not ranges:
+        return []
+
+    for start, end in ranges:
+        if start > end:
+            raise ValueError(f"Reversed interval: [{start}, {end})")
+
+    non_empty = [(s, e) for s, e in ranges if s < e]
+
+    if not non_empty:
+        return []
+
+    non_empty.sort()
+
+    merged = [list(non_empty[0])]
+    for start, end in non_empty[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return [(s, e) for s, e in merged]
+
+
+assert merge_ranges([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+assert merge_ranges([(1, 4), (4, 7), (7, 10)]) == [(1, 10)]
+assert merge_ranges([(5, 5), (2, 4), (1, 2)]) == [(1, 4)]def merge_ranges(ranges):
+    """Merge a list of half-open intervals [start, end) into disjoint sorted intervals.
+
+    Touching intervals (e.g. [1,3) and [3,5)) are merged.
+    Reversed intervals (start > end) raise ValueError.
+    Empty intervals (start == end) are omitted.
+    """
+    if not ranges:
+        return []
+
+    for start, end in ranges:
+        if start > end:
+            raise ValueError(f"Reversed interval: [{start}, {end})")
+
+    non_empty = [(s, e) for s, e in ranges if s < e]
+
+    if not non_empty:
+        return []
+
+    non_empty.sort()
+
+    merged = [list(non_empty[0])]
+    for start, end in non_empty[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return [(s, e) for s, e in merged]
+
+
+assert merge_ranges([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+assert merge_ranges([(1, 4), (4, 7), (7, 10)]) == [(1, 10)]
+assert merge_ranges([(5, 5), (2, 4), (1, 2)]) == [(1, 4)]"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Regenerate the December 29 family rankings with python3 -m lab.kernel_rank."""
+
+import csv
+import json
+import re
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
+
+RESULTS = Path(__file__).resolve().parents[1] / "results"
+TRACES = ("g96trace", "gtrace", "q96trace", "qtrace")
+PHASES = ("after-first", "before-first")
+
+
+def family(symbol):
+    name = re.split(r"[<(]", symbol.replace("(anonymous namespace)::", ""), 1)[0]
+    name = name.split()[-1].split("::")[-1]
+    return "Cijk" if name.startswith("Cijk_") else name
+
+
+def rank(rows, elapsed_ms):
+    """Rank one phase. NT=1 counters are a subset of the W4 family."""
+    calls, times = Counter(), Counter()
+    nt_calls, nt_ms = 0, Decimal(0)
+    for row in rows:
+        symbol = row["kernel"]
+        name = family(symbol)
+        count, ms = int(row["calls"]), Decimal(row["total_ms"])
+        if count <= 0 or not ms.is_finite() or ms < 0:
+            raise ValueError(f"Invalid dispatch metrics for {symbol}")
+        calls[name] += count
+        times[name] += ms
+        if name == "k_gl_w4" and re.search(r"\bk_gl_w4\s*<\s*1\s*[,>]", symbol):
+            nt_calls += count
+            nt_ms += ms
+
+    total = sum(times.values())
+    if not total or elapsed_ms <= 0:
+        raise ValueError("Expected positive phase and request durations")
+    order = sorted(times, key=lambda name: (-times[name], name))
+    for position, name in enumerate(order, 1):
+        ms = times[name]
+        target = name == "k_gl_w4"
+        yield {
+            "rank": position,
+            "family": name,
+            "calls": calls[name],
+            "total_ms": f"{ms:.6f}",
+            "dispatch_time_pct": f"{100 * ms / total:.6f}",
+            "request_ms": f"{elapsed_ms:.6f}",
+            "estimated_saved_ms_2x": f"{ms / 2:.7f}",
+            "estimated_request_saved_pct_2x": f"{50 * ms / elapsed_ms:.6f}",
+            "nt1_calls": nt_calls if target else "",
+            "nt1_ms": f"{nt_ms:.6f}" if target else "",
+            "nt1_dispatch_pct": f"{100 * nt_ms / total:.6f}" if target else "",
+            "nt1_saved_ms_2x": f"{nt_ms / 2:.7f}" if target else "",
+            "nt1_request_saved_pct_2x": f"{50 * nt_ms / elapsed_ms:.6f}"
+            if target
+            else "",
+            "memory_traffic": "unmeasured",
+        }"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairs"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairs"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairs"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairs"""Pair two completed runs by exact input. Report speedups for matching cold batches."""
+
+import argparse
+import csv
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+from statistics import median
+
+from .report import _metrics
+
+
+def load(path):
+    manifest = json.loads((path / "manifest.json").read_text(encoding="utf-8"))
+    if (
+        manifest["status"] != "complete"
+        or manifest["completed"] != manifest["expected_requests"]
+    ):
+        raise ValueError(f"{path}: incomplete run")
+    rows = (path / "requests.jsonl").read_text(encoding="utf-8").splitlines()
+    if len(rows) != manifest["completed"]:
+        raise ValueError(f"{path}: unexpected row count")
+    pairs = {}
+    for line in rows:
+        row = json.loads(line)
+        if row["cache_state"] != "cold":
+            continue
+        key = (
+            row["task"],
+            row["depth"],
+            row["parallel"],
+            row["run"],
+            row["agent"],
+            row["request_sha256"],
+        )
+        if key in pairs:
+            raise ValueError("Duplicate input key")
+        pairs[key] = row
+    if not pairs:
+        raise ValueError("No baseline requests")
+    return manifest, pairsdef merge_ranges(ranges):
+    """Merge a list of half-open intervals [start, end) into disjoint sorted intervals.
+
+    Touching intervals (e.g. [1,3) and [3,5)) are merged.
+    Reversed intervals (start > end) raise ValueError.
+    Empty intervals (start == end) are omitted.
+    """
+    if not ranges:
+        return []
+
+    for start, end in ranges:
+        if start > end:
+            raise ValueError(f"Reversed interval: [{start}, {end})")
+
+    non_empty = [(s, e) for s, e in ranges if s < e]
+
+    if not non_empty:
+        return []
+
+    non_empty.sort()
+
+    merged = [list(non_empty[0])]
+    for start, end in non_empty[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return [(s, e) for s, e in merged]
+
+
+assert merge_ranges([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+assert merge_ranges([(1, 4), (4, 7), (7, 10)]) == [(1, 10)]
+assert merge_ranges([(5, 5), (2, 4), (1, 2)]) == [(1, 4)]def merge_ranges(ranges):
+    """Merge a list of half-open intervals [start, end) into disjoint sorted intervals.
+
+    Touching intervals (e.g. [1,3) and [3,5)) are merged.
+    Reversed intervals (start > end) raise ValueError.
+    Empty intervals (start == end) are omitted.
+    """
+    if not ranges:
+        return []
+
+    for start, end in ranges:
+        if start > end:
+            raise ValueError(f"Reversed interval: [{start}, {end})")
+
+    non_empty = [(s, e) for s, e in ranges if s < e]
+
+    if not non_empty:
+        return []
+
+    non_empty.sort()
+
+    merged = [list(non_empty[0])]
+    for start, end in non_empty[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return [(s, e) for s, e in merged]
+
+
+assert merge_ranges([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+assert merge_ranges([(1, 4), (4, 7), (7, 10)]) == [(1, 10)]
+assert merge_ranges([(5, 5), (2, 4), (1, 2)]) == [(1, 4)]def merge_ranges(ranges):
+    """Merge a list of half-open intervals [start, end) into disjoint sorted intervals.
+
+    Touching intervals (e.g. [1,3) and [3,5)) are merged.
+    Reversed intervals (start > end) raise ValueError.
+    Empty intervals (start == end) are omitted.
+    """
+    if not ranges:
+        return []
+
+    for start, end in ranges:
+        if start > end:
+            raise ValueError(f"Reversed interval: [{start}, {end})")
+
+    non_empty = [(s, e) for s, e in ranges if s < e]
+
+    if not non_empty:
+        return []
+
+    non_empty.sort()
+
+    merged = [list(non_empty[0])]
+    for start, end in non_empty[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return [(s, e) for s, e in merged]
+
+
+assert merge_ranges([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+assert merge_ranges([(1, 4), (4, 7), (7, 10)]) == [(1, 10)]
+assert merge_ranges([(5, 5), (2, 4), (1, 2)]) == [(1, 4)]def merge_ranges(ranges):
+    """Merge a list of half-open intervals [start, end) into disjoint sorted intervals.
+
+    Touching intervals (e.g. [1,3) and [3,5)) are merged.
+    Reversed intervals (start > end) raise ValueError.
+    Empty intervals (start == end) are omitted.
+    """
+    if not ranges:
+        return []
+
+    for start, end in ranges:
+        if start > end:
+            raise ValueError(f"Reversed interval: [{start}, {end})")
+
+    non_empty = [(s, e) for s, e in ranges if s < e]
+
+    if not non_empty:
+        return []
+
+    non_empty.sort()
+
+    merged = [list(non_empty[0])]
+    for start, end in non_empty[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return [(s, e) for s, e in merged]
+
+
+assert merge_ranges([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+assert merge_ranges([(1, 4), (4, 7), (7, 10)]) == [(1, 10)]
+assert merge_ranges([(5, 5), (2, 4), (1, 2)]) == [(1, 4)]def merge_ranges(ranges):
+    """Merge a list of half-open intervals [start, end) into disjoint sorted intervals.
+
+    Touching intervals (e.g. [1,3) and [3,5)) are merged.
+    Reversed intervals (start > end) raise ValueError.
+    Empty intervals (start == end) are omitted.
+    """
+    if not ranges:
+        return []
+
+    for start, end in ranges:
+        if start > end:
+            raise ValueError(f"Reversed interval: [{start}, {end})")
+
+    non_empty = [(s, e) for s, e in ranges if s < e]
+
+    if not non_empty:
+        return []
+
+    non_empty.sort()
+
+    merged = [list(non_empty[0])]
+    for start, end in non_empty[1:]:
+        if start <= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+
+    return [(s, e) for s, e in merged]
+
+
+assert merge_ranges([(1, 3), (2, 6), (8, 10), (15, 18)]) == [(1, 6), (8, 10), (15, 18)]
+assert merge_ranges([(1, 4), (4, 7), (7, 10)]) == [(1, 10)]
+assert merge_ranges([(5, 5), (2, 4), (1, 2)]) == [(1, 4)]

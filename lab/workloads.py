@@ -4,13 +4,41 @@ import ast
 import json
 import re
 
-# From summarize.py, dedented from the reporting loop.
+# From the original pilot summarize.py, dedented from the reporting loop.
 _PREFILL = """def prefill(row):
     t = row["timings"]
     if t.get("prompt_ms") and t.get("prompt_n"):
         return t["prompt_n"] * 1000 / t["prompt_ms"]"""
 
+# Frozen excerpt of lab/managed.py at 1728999. No live checkout is sent.
+_SOCKET = """with socket.socket() as sock:
+    sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    sock.bind(("127.0.0.1", urlsplit(args.base_url).port))
+    sock.listen(1)"""
+
 _PROMPTS = {
+    "repo": """A Python benchmark on Linux sometimes fails with EADDRINUSE when
+rerun immediately after shutdown. The previous connections are in TIME_WAIT.
+Here is the existing server launch code from lab/managed.py.
+
+    sensor = validate_card(gpu)
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", urlsplit(args.base_url).port))
+    stop = threading.Event()
+    with (args.out / "server.log").open("x") as log:
+        proc = subprocess.Popen(
+            cmd,
+            env={**os.environ, **env},
+            stdout=log,
+            stderr=log,
+            start_new_session=True,
+        )
+
+Use the existing socket module to allow address reuse for TIME_WAIT while
+still rejecting an active listener. Set the appropriate socket option to 1,
+keep the existing bind expression and test listening with backlog 1.
+Return only the updated with socket.socket() block, starting at column zero.
+Do not catch exceptions, add imports, or change any other code.""",
     "edit": (
         "Fix this function from summarize.py so negative prompt durations are "
         'ignored. Replace only t.get("prompt_ms") in the condition with '
@@ -117,7 +145,14 @@ def grade(task: str, response: dict) -> dict:
         reason = "Exact edit" if passed else "Expected only the requested guard change"
     else:
         try:
-            passed = ast.dump(ast.parse(text)) == _CODE
+            tree = ast.dump(ast.parse(text))
+            if task == "repo":
+                passed = tree == ast.dump(ast.parse(_SOCKET))
+                return {
+                    "passed": passed,
+                    "reason": "Expected the repository socket probe fix",
+                }
+            passed = tree == _CODE
         except (SyntaxError, ValueError, RecursionError):
             return {"passed": False, "reason": "Invalid Python"}
         reason = (
@@ -126,3 +161,19 @@ def grade(task: str, response: dict) -> dict:
             else "Expected the specified ceil_div implementation"
         )
     return {"passed": passed, "reason": reason}
+
+
+def followup(task):
+    if task == "repo":
+        return "Another server is already listening on this address. Should the launcher abort or proceed? Reply with only ABORT or PROCEED."
+    return "Acknowledge this answer with OK."
+
+
+def check_turn(task, response, state):
+    if response["finish_reason"] not in ("stop", "tool_calls"):
+        return dict(passed=False, reason="Incomplete generation")
+    if state == "cold":
+        return grade(task, response)
+    expected = "ABORT" if task == "repo" else "OK"
+    passed = response["text"].strip() == expected and not response["tool_calls"]
+    return dict(passed=passed, reason=f"Expected {expected}")

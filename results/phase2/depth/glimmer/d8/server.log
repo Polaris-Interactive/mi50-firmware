@@ -1,0 +1,51 @@
+fit: weights 16.9 GB + buffers 2.4 GB + KV 13 KiB a token x 106496 tokens: 20.7 of 34.3 GB free (most that fits: --ctx 1125376)
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Radeon Graphics, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+load: setting token '<|message|>' (200023) attribute to USER_DEFINED (16), old attributes: 8
+load: setting token '<|start|>' (200022) attribute to USER_DEFINED (16), old attributes: 8
+weights: 417 matrices + 313 arrays, 14.92 GB on the device, 9.0 s
+dflash2: /srv/models/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf: 1.74 GiB on the card (Q4_K 1.34, conv / selector_hidden 0.209, selector tables 0.193), taps at target layers 2 14 26 38 50, mask 201818; Q4_K products on k_gl_w4 (one weight pass a draft, q/k/v and gate/up fused)
+g9-server: Muse Glimmer: DFlash-2 drafter /srv/models/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf (1.87 GB, up to 8 drafts a cycle, taps 2/14/26/38/50)
+g9-server: Muse Glimmer: 142 MB a checkpoint
+g9-server: warm-up 2.82 s (--no-warmup skips)
+g9-server: VRAM 19.8 of 34.3 GB in use
+g9-server: Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf on http://127.0.0.1:18977 (ctx 106496 a slot, 1 slots, mtp 8)
+g9-server: Muse Glimmer drafts: lookup 0 cycles 0/0 kept, DFlash-2 4 cycles 12/20 kept (7.37 ms a draft), plain 0; 4.00 tokens a pass; lookups left to DFlash-2: 0 short, 0 backing off, 0 by rate
+g9-server: Muse Glimmer draft lengths: 3 of 4 DFlash-2 cycles cut short, 0 passes without a draft; a pass 27.0 ms + 1.90 ms a column + 0.0000 ms a column for every 1000 tokens of context, a draft 7.4 ms, 88.2 tokens a s
+g9-server: slot 0: waited 0.01 s, read 0.85 s, wrote 0.19 s: prompt 155 (0 reused), 16 generated (length), 85.8 tok/s, greedy, 4 cycles (3.00 drafts accepted a cycle)
+g9-server: Muse Glimmer drafts: lookup 16 cycles 161/240 kept, DFlash-2 248 cycles 812/1167 kept (9.04 ms a draft), plain 38; 4.22 tokens a pass; lookups left to DFlash-2: 2 short, 6 backing off, 30 by rate
+g9-server: Muse Glimmer draft lengths: 220 of 248 DFlash-2 cycles cut short, 38 passes without a draft; a pass 27.2 ms + 2.71 ms a column + 0.1212 ms a column for every 1000 tokens of context, a draft 9.0 ms, 110.1 tokens a s
+g9-server: slot 0: waited 0.00 s, read 33.36 s, wrote 16.10 s: prompt 8458 (0 reused), 1275 generated (stop), 79.2 tok/s, greedy, 302 cycles (3.22 drafts accepted a cycle)
+g9-server: Muse Glimmer drafts: lookup 0 cycles 0/0 kept, DFlash-2 3 cycles 13/15 kept (7.91 ms a draft), plain 0; 5.33 tokens a pass; lookups left to DFlash-2: 0 short, 0 backing off, 0 by rate
+g9-server: Muse Glimmer draft lengths: 2 of 3 DFlash-2 cycles cut short, 0 passes without a draft; a pass 27.2 ms + 2.71 ms a column + 0.1183 ms a column for every 1000 tokens of context, a draft 8.7 ms, 99.8 tokens a s
+g9-server: slot 0: waited 0.00 s, read 0.17 s, wrote 0.16 s: prompt 9748 (9733 reused), 16 generated (length), 101.3 tok/s, greedy, 3 cycles (4.33 drafts accepted a cycle)
+g9-server: Muse Glimmer: the shared prefix is 154 tokens, but the sliding-window layers hold positions from 7205 only (rewind >= 9252) and no checkpoint is shorter: the prompt is read again from the start
+g9-server: Muse Glimmer drafts: lookup 22 cycles 248/330 kept, DFlash-2 186 cycles 547/895 kept (8.91 ms a draft), plain 36; 4.26 tokens a pass; lookups left to DFlash-2: 3 short, 3 backing off, 12 by rate
+g9-server: Muse Glimmer draft lengths: 149 of 186 DFlash-2 cycles cut short, 36 passes without a draft; a pass 27.6 ms + 2.71 ms a column + 0.1099 ms a column for every 1000 tokens of context, a draft 9.1 ms, 95.0 tokens a s
+g9-server: slot 0: waited 0.00 s, read 33.42 s, wrote 13.33 s: prompt 8458 (0 reused), 1039 generated (stop), 77.9 tok/s, greedy, 244 cycles (3.26 drafts accepted a cycle)
+g9-server: Muse Glimmer drafts: lookup 0 cycles 0/0 kept, DFlash-2 3 cycles 13/15 kept (8.11 ms a draft), plain 0; 5.33 tokens a pass; lookups left to DFlash-2: 0 short, 0 backing off, 0 by rate
+g9-server: Muse Glimmer draft lengths: 2 of 3 DFlash-2 cycles cut short, 0 passes without a draft; a pass 27.6 ms + 2.71 ms a column + 0.1099 ms a column for every 1000 tokens of context, a draft 8.8 ms, 97.1 tokens a s
+g9-server: slot 0: waited 0.00 s, read 0.15 s, wrote 0.16 s: prompt 9512 (9497 reused), 16 generated (length), 98.6 tok/s, greedy, 3 cycles (4.33 drafts accepted a cycle)
+g9-server: Muse Glimmer: the shared prefix is 154 tokens, but the sliding-window layers hold positions from 6969 only (rewind >= 9016) and no checkpoint is shorter: the prompt is read again from the start
+g9-server: Muse Glimmer drafts: lookup 24 cycles 270/360 kept, DFlash-2 218 cycles 722/1080 kept (8.98 ms a draft), plain 64; 4.24 tokens a pass; lookups left to DFlash-2: 9 short, 3 backing off, 10 by rate
+g9-server: Muse Glimmer draft lengths: 175 of 218 DFlash-2 cycles cut short, 64 passes without a draft; a pass 27.7 ms + 2.81 ms a column + 0.0955 ms a column for every 1000 tokens of context, a draft 8.7 ms, 89.8 tokens a s
+g9-server: slot 0: waited 0.00 s, read 33.45 s, wrote 16.36 s: prompt 8458 (0 reused), 1298 generated (stop), 79.3 tok/s, greedy, 306 cycles (3.24 drafts accepted a cycle)
+g9-server: Muse Glimmer drafts: lookup 0 cycles 0/0 kept, DFlash-2 4 cycles 12/16 kept (7.84 ms a draft), plain 0; 4.00 tokens a pass; lookups left to DFlash-2: 0 short, 0 backing off, 0 by rate
+g9-server: Muse Glimmer draft lengths: 2 of 4 DFlash-2 cycles cut short, 0 passes without a draft; a pass 27.7 ms + 2.81 ms a column + 0.0947 ms a column for every 1000 tokens of context, a draft 8.4 ms, 77.0 tokens a s
+g9-server: slot 0: waited 0.00 s, read 0.16 s, wrote 0.20 s: prompt 9771 (9756 reused), 16 generated (length), 78.7 tok/s, greedy, 4 cycles (3.00 drafts accepted a cycle)
+g9-server: Muse Glimmer: the shared prefix is 154 tokens, but the sliding-window layers hold positions from 7228 only (rewind >= 9275) and no checkpoint is shorter: the prompt is read again from the start
+g9-server: Muse Glimmer drafts: lookup 22 cycles 219/330 kept, DFlash-2 289 cycles 956/1398 kept (9.02 ms a draft), plain 92; 3.92 tokens a pass; lookups left to DFlash-2: 6 short, 5 backing off, 14 by rate
+g9-server: Muse Glimmer draft lengths: 234 of 289 DFlash-2 cycles cut short, 92 passes without a draft; a pass 27.4 ms + 2.95 ms a column + 0.0778 ms a column for every 1000 tokens of context, a draft 9.0 ms, 85.4 tokens a s
+g9-server: slot 0: waited 0.00 s, read 33.45 s, wrote 20.72 s: prompt 8458 (0 reused), 1578 generated (stop), 76.2 tok/s, greedy, 403 cycles (2.92 drafts accepted a cycle)
+g9-server: Muse Glimmer drafts: lookup 0 cycles 0/0 kept, DFlash-2 4 cycles 12/16 kept (7.98 ms a draft), plain 0; 4.00 tokens a pass; lookups left to DFlash-2: 0 short, 0 backing off, 0 by rate
+g9-server: Muse Glimmer draft lengths: 2 of 4 DFlash-2 cycles cut short, 0 passes without a draft; a pass 27.4 ms + 2.95 ms a column + 0.0775 ms a column for every 1000 tokens of context, a draft 8.6 ms, 77.0 tokens a s
+g9-server: slot 0: waited 0.01 s, read 0.15 s, wrote 0.20 s: prompt 10051 (10036 reused), 16 generated (length), 79.1 tok/s, greedy, 4 cycles (3.00 drafts accepted a cycle)
+g9-server: Muse Glimmer: the shared prefix is 154 tokens, but the sliding-window layers hold positions from 7508 only (rewind >= 9555) and no checkpoint is shorter: the prompt is read again from the start
+g9-server: Muse Glimmer drafts: lookup 28 cycles 285/420 kept, DFlash-2 228 cycles 770/1109 kept (8.91 ms a draft), plain 58; 4.36 tokens a pass; lookups left to DFlash-2: 10 short, 10 backing off, 5 by rate
+g9-server: Muse Glimmer draft lengths: 194 of 228 DFlash-2 cycles cut short, 58 passes without a draft; a pass 27.7 ms + 3.02 ms a column + 0.0801 ms a column for every 1000 tokens of context, a draft 8.8 ms, 91.5 tokens a s
+g9-server: slot 0: waited 0.00 s, read 33.45 s, wrote 16.93 s: prompt 8458 (0 reused), 1369 generated (stop), 80.9 tok/s, greedy, 314 cycles (3.36 drafts accepted a cycle)
+g9-server: Muse Glimmer drafts: lookup 0 cycles 0/0 kept, DFlash-2 3 cycles 13/15 kept (7.85 ms a draft), plain 0; 5.33 tokens a pass; lookups left to DFlash-2: 0 short, 0 backing off, 0 by rate
+g9-server: Muse Glimmer draft lengths: 2 of 3 DFlash-2 cycles cut short, 0 passes without a draft; a pass 27.7 ms + 3.02 ms a column + 0.0799 ms a column for every 1000 tokens of context, a draft 8.5 ms, 97.8 tokens a s
+g9-server: slot 0: waited 0.00 s, read 0.16 s, wrote 0.16 s: prompt 9842 (9827 reused), 16 generated (length), 98.6 tok/s, greedy, 3 cycles (4.33 drafts accepted a cycle)
+g9-server: stopping: 0 requests running, up to 8 s to finish
+g9-server: stopped

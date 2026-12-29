@@ -10,7 +10,7 @@ from pathlib import Path
 from lab.report import write_csv
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results"
+RESULTS = ROOT / "results" / "pilot"
 
 
 def report(paths):

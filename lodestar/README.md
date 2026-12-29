@@ -63,4 +63,6 @@ Verify both return generated text and finish successfully. Test an actual tool c
 
 Keep the existing base URL and change the client model ID. Try qwen4-ruby for coding and glimmer-ruby as a separate model. To roll back, restore the previous client ID, unpin and unload Ruby, then restore the previous loads and pin settings. The YAML leaves existing aliases alone.
 
-The importer and protocol validation passed in a temporary Lodestar database. Live deployment was not attempted. The [benchmarks](../BENCHMARKS.md) used Qwen4 Q5 and Glimmer Q4 directly. Qwen4 Q4 still needs validation. See [Ruby's Qwen4 model notes](https://github.com/G0ldd1/ruby-gfx906/blob/main/models/qwen4-35b-a3b/README.md) and [Glimmer settings](https://github.com/G0ldd1/ruby-gfx906/blob/main/docs/muse-glimmer.md).
+The importer and protocol validation passed in a temporary Lodestar database. Live deployment was not attempted. The [benchmarks](../BENCHMARKS.md) used Qwen4 Q5 and Glimmer Q4 directly. Both Q4 models have [direct measurements](../results/dec29/README.md) and [tuning results](../results/phase2/README.md). Live end-to-end validation through Lodestar remains open. See [Ruby's Qwen4 model notes](https://github.com/G0ldd1/ruby-gfx906/blob/main/models/qwen4-35b-a3b/README.md) and [Glimmer settings](https://github.com/G0ldd1/ruby-gfx906/blob/main/docs/muse-glimmer.md).
+
+For the opt-in Phase 3 deployment pair, see [two-agent evaluation](SESSIONS.md). Those profiles require a session-aware Lodestar build and new per-deployment key files.

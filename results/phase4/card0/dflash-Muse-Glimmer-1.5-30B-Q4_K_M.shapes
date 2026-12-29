@@ -1,0 +1,6 @@
+fc.weight 33280 6656 223389984
+blk.0.ffn_down.weight 19968 6656 370301216
+blk.0.ffn_gate.weight 6656 19968 445061408
+blk.0.attn_k.weight 6656 1024 616866592
+blk.0.attn_output.weight 4096 6656 620700448
+blk.0.attn_q.weight 6656 4096 636036384

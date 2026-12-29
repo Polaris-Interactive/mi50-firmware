@@ -1,0 +1,45 @@
+kernel,calls,total_ms,mean_us,dispatch_time_pct
+"void g9::(anonymous namespace)::k_gl_attn<16, true, false, false, false>(float const*, void const*, void const*, float*, int, int, int, int, unsigned long, unsigned long, int, int, float, g9::(anonymous namespace)::GlCol const*, g9::(anonymous namespace)::GlKv const*)",15756,8708.389176,552.7030449352627,41.551319046824055
+"void g9::(anonymous namespace)::k_gl_w4<1, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",32720,3162.516863,96.65393835574572,15.089673246072456
+"void g9::(anonymous namespace)::k_gl_w4<16, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",10296,2885.32915,280.23787393162394,13.767096261288135
+"void g9::(anonymous namespace)::k_gl_w4<4, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",12440,1474.383214,118.51955096463023,7.034890848818889
+"void g9::(anonymous namespace)::k_gl_mix_row<1, false, false, true>(float const*, void const*, float const*, float, float*, float const*, float, void*, g9::(anonymous namespace)::gl_q8_1*, int)",31512,913.023699,28.973841679360245,4.356412908028314
+"void g9::(anonymous namespace)::k_gl_w4<2, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",7220,730.705325,101.20572368421053,3.486496695848663
+"g9::(anonymous namespace)::k_gl_comb(float const*, float const*, float*, int, int, int, g9::(anonymous namespace)::gl_q8_1*)",15756,539.277142,34.22677976643818,2.5731138249604384
+"void g9::(anonymous namespace)::k_gl_w4<16, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",191,363.398759,1902.6113036649215,1.7339254678744878
+"void g9::(anonymous namespace)::k_gl_w4y<true>(g9::(anonymous namespace)::w4_q8_1 const*, long, unsigned int*, int, int, int)",67840,278.831435,4.110133181014151,1.3304198608737952
+"void g9::(anonymous namespace)::k_gl_w4<6, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",1920,260.909529,135.8903796875,1.2449070502858741
+"void g9::(anonymous namespace)::k_gl_w4<8, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",1492,240.097715,160.92340147453083,1.1456052958534468
+"g9::(anonymous namespace)::k_attn(float const*, float const*, float const*, int, g9::(anonymous namespace)::AttnA, float*)",785,211.684298,269.6615261146497,1.0100331560332392
+"void g9::(anonymous namespace)::k_gl_w4<1, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",154,152.978903,993.3695,0.7299254865072362
+"void g9::(anonymous namespace)::k_gl_w4<12, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",656,148.627868,226.5668719512195,0.709164902682256
+"void g9::(anonymous namespace)::k_bf16_v4<8>(unsigned int const*, float const*, float*, int, int, int, int, long, long)",1727,102.007277,59.0661708164447,0.48671882090501983
+"g9::(anonymous namespace)::k_topk1(float const*, long, int, float, float, float*, int*)",157,101.871748,648.8646369426751,0.4860721561079737
+"void g9::(anonymous namespace)::k_gl_silu_q8<false>(float const*, float const*, g9::(anonymous namespace)::gl_q8_1*, int)",15756,84.51049,5.363702081746636,0.40323442852910846
+"void g9::(anonymous namespace)::k_gl_w4<10, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",424,84.145527,198.45643160377358,0.40149303942180037
+"g9::(anonymous namespace)::k_conv1(float const*, float const*, float const*, float*, float const*, float, float*, g9::(anonymous namespace)::block_q8_1*)",1570,80.009528,50.96148280254777,0.38175848110647215
+"void g9::(anonymous namespace)::k_gl_qk<false, false, false>(float*, float const*, float const*, float const*, float const*, void*, void*, int, int, float, int, int, int, int, float, unsigned long, unsigned long, g9::(anonymous namespace)::GlCol const*, g9::(anonymous namespace)::GlKv const*)",15756,79.210178,5.0273024879411015,0.37794445233389323
+"void g9::(anonymous namespace)::k_gl_w4<4, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",59,61.945212,1049.9188474576272,0.2955661736304508
+"g9::(anonymous namespace)::k_conv0(float const*, float const*, float const*, g9::(anonymous namespace)::block_q8_1*)",1570,60.994822,38.850205095541405,0.2910314706778377
+"void g9::(anonymous namespace)::k_gl_w4<14, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",212,55.481554,261.7054433962264,0.26472539351146673
+"void g9::(anonymous namespace)::k_gl_w4<2, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",34,34.602209,1017.7120294117647,0.16510142080539084
+"g9::(anonymous namespace)::k_gl_argmax(float const*, long, int*)",304,21.958542,72.23204605263157,0.10477326701930643
+"g9::(anonymous namespace)::k_norm(float const*, float const*, float, float*, g9::(anonymous namespace)::block_q8_1*)",461,17.349581,37.63466594360087,0.08278201179231688
+"g9::(anonymous namespace)::k_merge(float const*, g9::(anonymous namespace)::block_q8_1*, int)",785,14.620147,18.624391082802546,0.06975875563562062
+"void g9::(anonymous namespace)::k_gl_w4<6, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",9,10.622068,1180.2297777777778,0.05068227056519647
+"void g9::(anonymous namespace)::k_gl_mix_row<0, false, false, true>(float const*, void const*, float const*, float, float*, float const*, float, void*, g9::(anonymous namespace)::gl_q8_1*, int)",303,8.989437,29.66810891089109,0.042892314214406084
+"g9::(anonymous namespace)::k_glu(float const*, float const*, g9::(anonymous namespace)::block_q8_1*)",785,8.305432,10.580168152866241,0.03962864404415795
+"void g9::(anonymous namespace)::k_gl_w4<8, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",7,8.296154,1185.164857142857,0.03958437487676947
+"g9::(anonymous namespace)::k_smv_sum(float const*, int, int, float*, long)",1727,7.652959,4.431360162130862,0.036515426060382536
+__amd_rocclr_copyBufferRectAligned,1515,6.556955,4.3280231023102305,0.031285938613254766
+"void g9::(anonymous namespace)::k_gl_w4<12, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",4,6.244796,1561.199,0.029796499184194324
+"g9::(anonymous namespace)::k_topk2(float const*, int const*, int*, float*)",157,6.099347,38.84934394904459,0.02910250197278151
+"g9::(anonymous namespace)::k_qk(float*, float const*, float*, float const*, float, float, int)",785,4.487997,5.717193630573249,0.021414086056480718
+"g9::(anonymous namespace)::k_gl_softcap(float*, long, float, float)",304,4.281238,14.083019736842106,0.02042755353006595
+__amd_rocclr_copyBuffer,806,4.260795,5.2863461538461545,0.020330011539451288
+"g9::(anonymous namespace)::k_lattice(int const*, float const*, float const*, unsigned char const*, unsigned char const*, bool, int, float, g9::dfl2::LatticeRow*)",157,3.89104,24.783694267515923,0.018565757822299956
+"void g9::(anonymous namespace)::k_gl_w4<10, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",2,2.786556,1393.278,0.013295808795149081
+"g9::k_quantize_q8_1(float const*, block_q8_1*, long, long)",304,2.284956,7.516302631578948,0.010902468165480494
+"g9::(anonymous namespace)::k_store(float const*, float const*, g9::(anonymous namespace)::KNorms, __half*, int, float, float)",304,2.058559,6.771575657894736,0.009822234635705616
+"void g9::(anonymous namespace)::k_gl_w4<14, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",1,1.895997,1895.997,0.009046584238097592
+"g9::(anonymous namespace)::k_fill_mask(float const*, float*)",157,0.5792,3.689171974522293,0.002763602258181909

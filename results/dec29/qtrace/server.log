@@ -1,0 +1,27 @@
+W1229 00:18:10.642120 1275285 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.000462 sec
+W1229 00:18:10.663841 1275285 simple_timer.cpp:55] [rocprofv3] 'ruby/usr/local/bin/g9-server /srv/models/Qwen4-35B-A3B-GGUF/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf --host 127.0.0.1 --port 18976 --ctx 114688 --slots 1 --mtp 2' ::     0.000000 sec
+g9-server: MTP head: built-in | depth 2 (--mtp), gap 0 (off), draft vocab 0 (full)
+W1229 00:18:10.715726 1275285 tool.cpp:3671] HSA version 1.21.0 initialized (instance=0)
+fit: weights 24.6 GB + buffers 2.5 GB + KV 26 KiB a token x 114688 tokens: 30.1 of 34.3 GB free (most that fits: --ctx 277504)
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Radeon Graphics, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+g9: tune /home/gimli/mi50-speed/ruby/usr/local/bin/../tune/Qwen4-35B-A3B-UD-Q4_K_XL.tune: 2 entries
+weights: 574 matrices + 336 arrays, 24.59 GB on the device, 10.4 s
+qwen4: n-gram table /srv/models/Qwen4-35B-A3B-GGUF/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf, 11.52 GB (host mmap)
+qwen35: MTP head: built-in
+g9-server: warm-up prefill 1.23 s (G9_WARMUP=0 skips)
+g9-server: VRAM 29.4 of 34.3 GB in use
+g9-server: Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf on http://127.0.0.1:18976 (ctx 114688 a slot, 1 slots, mtp 2)
+g9-server: slot 0: waited 0.01 s, read 0.09 s, wrote 0.10 s: prompt 25 (0 reused), 16 generated (length), 165.0 tok/s, greedy, 7 MTP cycles (1.29 drafts accepted a cycle)
+qwen35: draft head: ids below 98304 and the special tokens' rows 248000 .. 248127
+g9-server: slot 0: waited 0.00 s, read 0.10 s, wrote 0.47 s: prompt 53 (0 reused), 64 generated (length), 137.3 tok/s, greedy, 37 MTP cycles (0.70 drafts accepted a cycle)
+W1229 00:18:24.119156 1275289 tool.cpp:4559] [PPID=1274843][PID=1275285][TID=1275289][signal_finalization_worker] rocprofv3 finalizing after signal 15...
+E1229 00:18:24.137923 1275289 output_stream.cpp:110] Opened result file: /home/gimli/mi50-speed/runs/dec29/qtrace/trace/pol-ia-1/1275285_kernel_trace.csv
+E1229 00:18:24.223767 1275289 output_stream.cpp:110] Opened result file: /home/gimli/mi50-speed/runs/dec29/qtrace/trace/pol-ia-1/1275285_agent_info.csv
+W1229 00:18:24.226456 1275289 simple_timer.cpp:55] [rocprofv3] output generation ::     0.099438 sec
+W1229 00:18:24.230631 1275289 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.103647 sec
+*** SIGTERM received at time=1798499904 on cpu 7 ***
+W1229 00:18:24.230866 1275289 tool.cpp:4484] [PPID=1274843][PID=1275285][TID=1275289][signal_finalization_worker] rocprofv3 waiting for 0 children to exit
+[symbolize_elf.inc : 379] RAW: Unable to get high fd: rc=0, limit=1024
+PC: @     0x7fe9e26a65ae  (unknown)  (unknown)
+    @ 0x90c3b1c491c3b1c2  (unknown)  (unknown)

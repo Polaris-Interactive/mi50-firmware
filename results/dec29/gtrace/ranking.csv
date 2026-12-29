@@ -1,0 +1,59 @@
+kernel,calls,total_ms,mean_us,dispatch_time_pct
+"void g9::k_mmq<1, true, false>(signed char const*, float const*, signed char const*, float const*, g9::SplitOut, int, int, int, int, int, float*, g9::Q8Src)",208,671.921345,3230.391081730769,43.49678608062026
+"void g9::k_q8w<(ggml_type)12, true>(unsigned char const*, g9::DqP, signed char*, float*, float*, int, signed char*, float*)",416,183.794347,441.8133341346154,11.897915513141333
+"void g9::(anonymous namespace)::k_gl_w4<16, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",612,162.296515,265.1903839869281,10.506254708406647
+"void g9::(anonymous namespace)::k_gl_w4<8, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",649,100.376913,154.66396456086287,6.497893160685394
+Cijk_Alik_Bljk_SB_MT128x64x16_SN_APM1_AF0EM1_AF1EM1_AMAS3_ASAE01_ASCE01_ASEM1_BL1_BS1_DTLA0_DTLB0_EPS1_FL0_GLVWA4_GLVWB4_GRVW4_GSU1_GSUASB_ISA906_IU1_K1_KLA_LPA0_LPB0_LDL1_LRVW4_MDA2_MMFGLC_NLCA1_NLCB1_ONLL1_PK0_PGR1_PLR1_SIA1_SU32_SUM0_SUS256_SVW4_SNLL0_TT8_4_USFGRO0_VAW1_VS1_VW4_VWB4_WG16_16_1_WGM8,156,60.604576,388.4908717948718,3.9232334221778484
+"void g9::(anonymous namespace)::k_gl_w4<12, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",212,44.96446,212.09650943396227,2.9107714949144925
+"void g9::(anonymous namespace)::k_gl_w4<2, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",416,41.867524,100.64308653846153,2.710291537401948
+"void g9::(anonymous namespace)::k_gl_mix_row<1, false, false, true>(float const*, void const*, float const*, float, float*, float const*, float, void*, g9::(anonymous namespace)::gl_q8_1*, int)",1145,32.167565,28.09394323144105,2.082365300568696
+"void g9::(anonymous namespace)::k_gl_w4<6, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",216,28.148054,130.3150648148148,1.8221625083569082
+"void g9::(anonymous namespace)::k_gl_w4<4, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",216,24.742148,114.54698148148148,1.6016813972936765
+"void g9::(anonymous namespace)::k_gl_w4<1, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",220,20.733213,94.24187727272728,1.3421632417778528
+"void g9::(anonymous namespace)::k_gl_attn<16, true, false, false, false>(float const*, void const*, void const*, float*, int, int, int, int, unsigned long, unsigned long, int, int, float, g9::(anonymous namespace)::GlCol const*, g9::(anonymous namespace)::GlKv const*)",572,17.52794,30.643251748251746,1.1346700953724682
+"void g9::(anonymous namespace)::k_gl_w4<16, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",9,16.872737,1874.7485555555554,1.0922555703057275
+"void g9::(anonymous namespace)::k_gl_w4y<true>(g9::(anonymous namespace)::w4_q8_1 const*, long, unsigned int*, int, int, int)",2578,10.474685,4.063105120248254,0.678078075800497
+Cijk_Alik_Bljk_SB_MT128x64x16_SN_APM1_AF0EM1_AF1EM1_AMAS3_ASAE01_ASCE01_ASEM1_BL1_BS1_DTLA0_DTLB0_EPS1_FL1_GLVWA4_GLVWB4_GRVW4_GSU1_GSUASB_ISA906_IU1_K1_KLA_LPA4_LPB4_LDL1_LRVW4_MDA2_MMFGLC_NLCA1_NLCB1_ONLL1_PK0_PGR1_PLR1_SIA1_SU32_SUM0_SUS256_SVW4_SNLL1_TT8_4_USFGRO1_VAW1_VS1_VW4_VWB4_WG16_16_1_WGM1,104,9.75933,93.83971153846153,0.6317696147905224
+"g9::k_qx(float const*, long, long, long, signed char*, float*, float*)",208,9.374517,45.069793269230765,0.6068587693967931
+Cijk_Alik_Bljk_HB_MT64x128x4_SN_APM1_AF0EM1_AF1EM1_AMAS0_ASAE01_ASCE01_ASEM1_BL0_BS1_DTLA0_DTLB0_EPS0_FL0_GLVWA1_GLVWB1_GRVW1_GSU1_GSUASB_ISA000_IU1_K1_KLS_LPA0_LPB0_LDL1_LRVW1_MDA2_MMFSC_NLCA1_NLCB1_ONLL1_PK0_PGR0_PLR0_SIA1_SU32_SUM0_SUS256_SVW4_SNLL0_TT4_8_USFGRO0_VAW2_VS1_VW1_VWB1_WG16_16_1_WGM8,104,8.240937,79.23977884615384,0.5334765392709299
+Cijk_Ailk_Bljk_HB_MT64x64x8_SN_APM1_AF0EM1_AF1EM1_AMAS0_ASAE01_ASCE01_ASEM1_BL0_BS1_DTLA0_DTLB0_EPS0_FL0_GLVWA1_GLVWB1_GRVW1_GSU1_GSUASB_ISA000_IU1_K1_KLS_LPA0_LPB0_LDL1_LRVW1_MDA2_MMFSC_NLCA1_NLCB1_ONLL1_PK0_PGR1_PLR1_SIA1_SU32_SUM0_SUS256_SVW4_SNLL0_TT4_4_USFGRO0_VAW2_VS1_VW1_VWB1_WG16_16_1_WGM8,104,7.248458,69.69671153846153,0.46922847352075203
+Cijk_Alik_Bljk_SB_MT64x128x16_SN_APM1_AF0EM1_AF1EM1_AMAS3_ASAE01_ASCE01_ASEM1_BL1_BS1_DTLA0_DTLB0_EPS1_FL0_GLVWA4_GLVWB4_GRVW4_GSU1_GSUASB_ISA906_IU1_K1_KLA_LPA0_LPB0_LDL1_LRVW4_MDA2_MMFGLC_NLCA1_NLCB1_ONLL1_PK0_PGR1_PLR1_SIA1_SU32_SUM0_SUS256_SVW4_SNLL0_TT4_8_USFGRO0_VAW1_VS1_VW4_VWB4_WG16_16_1_WGM1,52,6.766859,130.13190384615385,0.4380521924939294
+"void g9::(anonymous namespace)::k_gl_softmax_tile<true, true>(void const*, __half*, HIP_vector_type<float, 2u>*, HIP_vector_type<float, 2u>*, int, int, int, int, int, int)",104,6.544448,62.92738461538462,0.4236544303734585
+"g9::(anonymous namespace)::k_gl_silu_mul(float const*, float const*, float*, int)",52,6.230054,119.80873076923076,0.4033021545233283
+"void g9::(anonymous namespace)::k_gl_qk<false, false, false>(float*, float const*, float const*, float const*, float const*, void*, void*, int, int, float, int, int, int, int, float, unsigned long, unsigned long, g9::(anonymous namespace)::GlCol const*, g9::(anonymous namespace)::GlKv const*)",624,6.059331,9.710466346153845,0.39225041183752074
+"void g9::(anonymous namespace)::k_bf16_v4<8>(unsigned int const*, float const*, float*, int, int, int, int, long, long)",99,5.803659,58.62281818181818,0.3756995009704097
+"g9::(anonymous namespace)::k_topk1(float const*, long, int, float, float, float*, int*)",9,5.496138,610.682,0.3557921483437441
+"g9::k_mmq_red(float const*, int, int, int, g9::SplitOut)",156,5.052789,32.38967307692308,0.3270919786653171
+"g9::(anonymous namespace)::k_conv1(float const*, float const*, float const*, float*, float const*, float, float*, g9::(anonymous namespace)::block_q8_1*)",90,4.584302,50.93668888888889,0.29676450213523076
+"void g9::(anonymous namespace)::k_gl_silu_q8<false>(float const*, float const*, g9::(anonymous namespace)::gl_q8_1*, int)",572,3.987024,6.970321678321678,0.2580997483065505
+Cijk_Alik_Bljk_SB_MT64x32x16_SN_APM1_AF0EM1_AF1EM1_AMAS3_ASAE01_ASCE01_ASEM1_BL1_BS1_DTLA0_DTLB0_EPS1_FL1_GLVWA4_GLVWB4_GRVW4_GSU1_GSUASB_ISA906_IU1_K1_KLA_LPA0_LPB4_LDL1_LRVW4_MDA2_MMFGLC_NLCA1_NLCB1_ONLL1_PK0_PGR1_PLR1_SIA1_SU32_SUM0_SUS256_SVW4_SNLL1_TT4_4_USFGRO1_VAW1_VS1_VW4_VWB4_WG16_8_1_WGM1,104,3.924301,37.73366346153846,0.25403937883974226
+"void g9::(anonymous namespace)::k_gl_w4<8, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",3,3.555666,1185.222,0.23017581526024408
+"g9::(anonymous namespace)::k_conv0(float const*, float const*, float const*, g9::(anonymous namespace)::block_q8_1*)",90,3.468307,38.53674444444444,0.22452063588025742
+"g9::(anonymous namespace)::k_gl_comb(float const*, float const*, float*, int, int, int, g9::(anonymous namespace)::gl_q8_1*)",572,3.414232,5.968937062937063,0.22102009415046678
+"void g9::(anonymous namespace)::k_gl_mix_row<1, false, false, false>(float const*, void const*, float const*, float, float*, float const*, float, void*, g9::(anonymous namespace)::gl_q8_1*, int)",103,3.198065,31.049174757281556,0.20702653697795362
+"void g9::(anonymous namespace)::k_gl_w4<14, 8, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",16,2.648313,165.5195625,0.1714383757752564
+"void g9::(anonymous namespace)::k_gl_gate<true>(void const*, float const*, float*, int, int, int, int)",104,2.372625,22.813701923076923,0.15359173040489085
+"void g9::(anonymous namespace)::k_gl_w4<6, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",2,2.322712,1161.356,0.15036061548378055
+"void g9::(anonymous namespace)::k_gl_w4<2, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",2,2.033913,1016.9565,0.13166523035161593
+"g9::(anonymous namespace)::k_attn(float const*, float const*, float const*, int, g9::(anonymous namespace)::AttnA, float*)",45,2.011993,44.71095555555556,0.13024624052790792
+"void g9::(anonymous namespace)::k_gl_w4<1, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",2,1.992474,996.237,0.12898267928844823
+"g9::(anonymous namespace)::k_gl_q2h_scale(float const*, __half*, int, int, int, int, int, float)",104,1.861274,17.89686538461538,0.12048945552610833
+"void g9::(anonymous namespace)::k_gl_w4<14, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",1,1.657754,1657.754,0.10731460110452744
+"void g9::(anonymous namespace)::k_gl_w4<12, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",1,1.527834,1527.834,0.09890423806182014
+"void g9::(anonymous namespace)::k_gl_w4<4, 4, true>(g9::(anonymous namespace)::GlW4A, unsigned int const*)",1,1.051196,1051.196,0.06804910705851099
+"g9::(anonymous namespace)::k_gl_argmax(float const*, long, int*)",11,0.962877,87.53427272727272,0.062331782138799884
+"g9::(anonymous namespace)::k_norm(float const*, float const*, float, float*, g9::(anonymous namespace)::block_q8_1*)",23,0.831274,36.14234782608696,0.053812470196763176
+"g9::(anonymous namespace)::k_merge(float const*, g9::(anonymous namespace)::block_q8_1*, int)",45,0.773756,17.194577777777777,0.05008904607814835
+"g9::(anonymous namespace)::k_glu(float const*, float const*, g9::(anonymous namespace)::block_q8_1*)",45,0.50512,11.224888888888888,0.03269891148500857
+"g9::(anonymous namespace)::k_smv_sum(float const*, int, int, float*, long)",99,0.464477,4.691686868686868,0.030067889431862383
+__amd_rocclr_copyBufferRectAligned,60,0.399999,6.66665,0.025893910150245374
+"g9::(anonymous namespace)::k_topk2(float const*, int const*, int*, float*)",9,0.344799,38.311,0.022320541616090178
+"void g9::(anonymous namespace)::k_gl_mix_row<0, false, false, true>(float const*, void const*, float const*, float, float*, float const*, float, void*, g9::(anonymous namespace)::gl_q8_1*, int)",11,0.327037,29.730636363636364,0.021170719661313644
+"g9::k_quantize_q8_1(float const*, block_q8_1*, long, long)",14,0.28096,20.068571428571428,0.01818792795935225
+"g9::(anonymous namespace)::k_gl_softcap(float*, long, float, float)",12,0.27712,23.093333333333334,0.017939345800454497
+"g9::(anonymous namespace)::k_qk(float*, float const*, float*, float const*, float, float, int)",45,0.262239,5.827533333333334,0.01697602519978849
+"g9::(anonymous namespace)::k_lattice(int const*, float const*, float const*, unsigned char const*, unsigned char const*, bool, int, float, g9::dfl2::LatticeRow*)",9,0.2168,24.088888888888892,0.014034534387768962
+__amd_rocclr_copyBuffer,32,0.183839,5.74496875,0.011900806122292704
+"g9::(anonymous namespace)::k_store(float const*, float const*, g9::(anonymous namespace)::KNorms, __half*, int, float, float)",13,0.114879,8.836846153846155,0.007436684852087226
+"void g9::(anonymous namespace)::k_gl_mix_row<0, false, false, false>(float const*, void const*, float const*, float, float*, float const*, float, void*, g9::(anonymous namespace)::gl_q8_1*, int)",1,0.0992,99.2,0.006421705771525282
+"g9::(anonymous namespace)::k_fill_mask(float const*, float*)",9,0.035999,3.9998888888888886,0.00233039300472922

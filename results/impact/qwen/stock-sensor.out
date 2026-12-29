@@ -1,0 +1,43 @@
+"""Read-only AMDGPU profiling. Missing readings are JSON null."""
+
+import json
+import re
+import threading
+import time
+from pathlib import Path
+
+_DRM = Path("/sys/class/drm")
+_INTERVAL = 0.5
+
+
+def _text(path: Path) -> str | None:
+    try:
+        return path.read_text().strip() or None
+    except (OSError, UnicodeError):
+        return None
+
+
+def _integer(path: Path) -> int | None:
+    try:
+        return int(_text(path) or "")
+    except ValueError:
+        return None
+
+
+def _hwmon(device: Path) -> Path | None:
+    candidates = sorted((device / "hwmon").glob("hwmon*"))
+    for path in candidates:
+        if _text(path / "name") == "amdgpu":
+            return path
+    return next((p for p in candidates if _text(p / "name") is None), None)
+
+
+def _junction(hw: Path | None) -> Path | None:
+    if hw is None:
+        return None
+    for label in hw.glob("temp*_label"):
+        if (_text(label) or "").lower() in {"junction", "hotspot", "hot spot"}:
+            return label.with_name(label.name.replace("_label", "_input"))
+    if _text(hw / "temp2_label") is None:
+        return hw / "temp2_input"
+    return None

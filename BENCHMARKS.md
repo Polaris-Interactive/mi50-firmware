@@ -45,9 +45,9 @@ The benchmark sent temperature-zero streaming chat requests with a 160-token lim
 
 ## Reproduction
 
-Run `python3 summarize.py results/*.jsonl` locally. In the CSV, the target column identifies the intended test bucket. Use actual_prompt_tokens for the observed length. Labels use q or g for model, r or l for engine and a suffix for draft depth. qr3 is the three-slot test with MTP depth 2. The full and repeat files are pooled by label. The TSV columns are Unix time, junction °C and VRAM bytes.
+Run `python3 pilot/summarize.py results/pilot/*.jsonl` locally. In the CSV, the target column identifies the intended test bucket. Use actual_prompt_tokens for the observed length. Labels use q or g for model, r or l for engine and a suffix for draft depth. qr3 is the three-slot test with MTP depth 2. The full and repeat files are pooled by label. The TSV columns are Unix time, junction °C and VRAM bytes.
 
-On the prepared host, run the scripts from ~/mi50-speed with an idle card and a new trial name. The first six arguments are label, engine, model, draft depth, context capacity and slots. A depth ending in x adds the remaining four requests. A p suffix submits three requests together.
+On the prepared host, run the scripts from `~/mi50-speed/pilot` with an idle card and a new trial name. The first six arguments are label, engine, model, draft depth, context capacity and slots. A depth ending in x adds the remaining four requests. A p suffix submits three requests together.
 
 ```sh
 python3 trial.py qr0full ruby q 0 114688 1 0 32768 98304

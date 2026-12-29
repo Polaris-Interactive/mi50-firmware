@@ -1,0 +1,27 @@
+W1229 00:32:52.950591 1302390 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.000481 sec
+W1229 00:32:52.971438 1302390 simple_timer.cpp:55] [rocprofv3] 'ruby/usr/local/bin/g9-server Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf --host 127.0.0.1 --port 18976 --ctx 106496 --slots 1 --dflash-file dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf --dflash-n-max 15' ::     0.000000 sec
+W1229 00:32:53.024221 1302390 tool.cpp:3671] HSA version 1.21.0 initialized (instance=0)
+fit: weights 16.9 GB + buffers 2.4 GB + KV 13 KiB a token x 106496 tokens: 20.7 of 34.3 GB free (most that fits: --ctx 1125376)
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Radeon Graphics, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+load: setting token '<|message|>' (200023) attribute to USER_DEFINED (16), old attributes: 8
+load: setting token '<|start|>' (200022) attribute to USER_DEFINED (16), old attributes: 8
+weights: 417 matrices + 313 arrays, 14.92 GB on the device, 7.3 s
+dflash2: dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf: 1.74 GiB on the card (Q4_K 1.34, conv / selector_hidden 0.209, selector tables 0.193), taps at target layers 2 14 26 38 50, mask 201818; Q4_K products on k_gl_w4 (one weight pass a draft, q/k/v and gate/up fused)
+g9-server: Muse Glimmer: DFlash-2 drafter dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf (1.87 GB, up to 15 drafts a cycle, taps 2/14/26/38/50)
+g9-server: Muse Glimmer: 142 MB a checkpoint
+g9-server: warm-up 2.71 s (--no-warmup skips)
+g9-server: VRAM 19.8 of 34.3 GB in use
+g9-server: Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf on http://127.0.0.1:18976 (ctx 106496 a slot, 1 slots, mtp 15)
+g9-server: Muse Glimmer drafts: lookup 16 cycles 173/232 kept, DFlash-2 159 cycles 546/656 kept (11.34 ms a draft), plain 130; 3.36 tokens a pass; lookups left to DFlash-2: 4 short, 0 backing off, 18 by rate
+g9-server: Muse Glimmer draft lengths: 139 of 159 DFlash-2 cycles cut short, 134 passes without a draft; a pass 25.9 ms + 3.78 ms a column + 0.0916 ms a column for every 1000 tokens of context, a draft 11.0 ms, 59.3 tokens a s
+g9-server: slot 0: waited 0.01 s, read 545.12 s, wrote 21.56 s: prompt 98570 (0 reused), 1024 generated (length), 47.5 tok/s, greedy, 305 cycles (2.36 drafts accepted a cycle)
+W1229 00:42:31.559360 1302394 tool.cpp:4559] [PPID=1302146][PID=1302390][TID=1302394][signal_finalization_worker] rocprofv3 finalizing after signal 15...
+E1229 00:42:32.106211 1302394 output_stream.cpp:110] Opened result file: /home/gimli/mi50-speed/runs/dec29/g96trace/trace/pol-ia-1/1302390_kernel_trace.csv
+E1229 00:42:36.954257 1302394 output_stream.cpp:110] Opened result file: /home/gimli/mi50-speed/runs/dec29/g96trace/trace/pol-ia-1/1302390_agent_info.csv
+W1229 00:42:37.023639 1302394 simple_timer.cpp:55] [rocprofv3] output generation ::     4.924837 sec
+W1229 00:42:37.026076 1302394 simple_timer.cpp:55] [rocprofv3] tool finalization ::     4.927327 sec
+W1229 00:42:37.026270 1302394 tool.cpp:4484] [PPID=1302146][PID=1302390][TID=1302394][signal_finalization_worker] rocprofv3 waiting for 0 children to exit
+*** SIGTERM received at time=1798501357 on cpu 4 ***
+[symbolize_elf.inc : 379] RAW: Unable to get high fd: rc=0, limit=1024
+PC: @     0x7f30e78a65ae  (unknown)  (unknown)

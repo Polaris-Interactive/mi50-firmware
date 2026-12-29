@@ -54,7 +54,17 @@ def device_info(card: int) -> dict:
     )
     slot = device.resolve().name
     cap = _integer(hw / "power1_cap") if hw else None
+    driver = uevent.get("DRIVER")
+    try:
+        build_id = (
+            (Path("/sys/module") / (driver or "") / "notes/.note.gnu.build-id")
+            .read_bytes()
+            .hex()
+        )
+    except OSError:
+        build_id = None
     return {
+        "driver_build_id": build_id,
         "card": card,
         "pci_slot": uevent.get("PCI_SLOT_NAME") or (slot if ":" in slot else None),
         "driver": uevent.get("DRIVER"),

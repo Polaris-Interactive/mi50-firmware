@@ -1,0 +1,30 @@
+W1229 00:26:52.233495 1291658 simple_timer.cpp:55] [rocprofv3] tool initialization ::     0.000476 sec
+W1229 00:26:52.253134 1291658 simple_timer.cpp:55] [rocprofv3] 'ruby/usr/local/bin/g9-server Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf --host 127.0.0.1 --port 18976 --ctx 106496 --slots 1 --dflash-file dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf --dflash-n-max 15' ::     0.000000 sec
+W1229 00:26:52.305541 1291658 tool.cpp:3671] HSA version 1.21.0 initialized (instance=0)
+fit: weights 16.9 GB + buffers 2.4 GB + KV 13 KiB a token x 106496 tokens: 20.7 of 34.3 GB free (most that fits: --ctx 1125376)
+ggml_cuda_init: found 1 ROCm devices (Total VRAM: 32752 MiB):
+  Device 0: AMD Radeon Graphics, gfx906:sramecc+:xnack- (0x906), VMM: no, Wave Size: 64, VRAM: 32752 MiB
+load: setting token '<|message|>' (200023) attribute to USER_DEFINED (16), old attributes: 8
+load: setting token '<|start|>' (200022) attribute to USER_DEFINED (16), old attributes: 8
+weights: 417 matrices + 313 arrays, 14.92 GB on the device, 7.3 s
+dflash2: dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf: 1.74 GiB on the card (Q4_K 1.34, conv / selector_hidden 0.209, selector tables 0.193), taps at target layers 2 14 26 38 50, mask 201818; Q4_K products on k_gl_w4 (one weight pass a draft, q/k/v and gate/up fused)
+g9-server: Muse Glimmer: DFlash-2 drafter dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf (1.87 GB, up to 15 drafts a cycle, taps 2/14/26/38/50)
+g9-server: Muse Glimmer: 142 MB a checkpoint
+g9-server: warm-up 2.65 s (--no-warmup skips)
+g9-server: VRAM 19.8 of 34.3 GB in use
+g9-server: Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf on http://127.0.0.1:18976 (ctx 106496 a slot, 1 slots, mtp 15)
+g9-server: Muse Glimmer drafts: lookup 0 cycles 0/0 kept, DFlash-2 4 cycles 12/20 kept (7.94 ms a draft), plain 0; 4.00 tokens a pass; lookups left to DFlash-2: 0 short, 0 backing off, 0 by rate
+g9-server: Muse Glimmer draft lengths: 3 of 4 DFlash-2 cycles cut short, 0 passes without a draft; a pass 25.5 ms + 1.84 ms a column + 0.0000 ms a column for every 1000 tokens of context, a draft 9.3 ms, 90.9 tokens a s
+g9-server: slot 0: waited 0.01 s, read 0.84 s, wrote 0.18 s: prompt 155 (0 reused), 16 generated (length), 88.7 tok/s, greedy, 4 cycles (3.00 drafts accepted a cycle)
+g9-server: Muse Glimmer drafts: lookup 1 cycles 12/15 kept, DFlash-2 9 cycles 42/54 kept (9.86 ms a draft), plain 0; 6.40 tokens a pass; lookups left to DFlash-2: 0 short, 0 backing off, 0 by rate
+g9-server: Muse Glimmer draft lengths: 7 of 9 DFlash-2 cycles cut short, 0 passes without a draft; a pass 24.8 ms + 2.59 ms a column + 0.0000 ms a column for every 1000 tokens of context, a draft 9.5 ms, 120.3 tokens a s
+g9-server: slot 0: waited 0.00 s, read 0.85 s, wrote 0.52 s: prompt 180 (0 reused), 64 generated (length), 123.0 tok/s, greedy, 10 cycles (5.40 drafts accepted a cycle)
+W1229 00:27:06.436502 1291692 tool.cpp:4559] [PPID=1291316][PID=1291658][TID=1291692][signal_finalization_worker] rocprofv3 finalizing after signal 15...
+E1229 00:27:06.453931 1291692 output_stream.cpp:110] Opened result file: /home/gimli/mi50-speed/runs/dec29/gtrace/trace/pol-ia-1/1291658_kernel_trace.csv
+E1229 00:27:06.511805 1291692 output_stream.cpp:110] Opened result file: /home/gimli/mi50-speed/runs/dec29/gtrace/trace/pol-ia-1/1291658_agent_info.csv
+W1229 00:27:06.513915 1291692 simple_timer.cpp:55] [rocprofv3] output generation ::     0.069930 sec
+W1229 00:27:06.516963 1291692 simple_timer.cpp:55] [rocprofv3] tool finalization ::     0.073005 sec
+W1229 00:27:06.517079 1291692 tool.cpp:4484] [PPID=1291316][PID=1291658][TID=1291692][signal_finalization_worker] rocprofv3 waiting for 0 children to exit
+*** SIGTERM received at time=1798500426 on cpu 9 ***
+[symbolize_elf.inc : 379] RAW: Unable to get high fd: rc=0, limit=1024
+PC: @     0x7fd3376a65ae  (unknown)  (unknown)

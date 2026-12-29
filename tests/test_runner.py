@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from lab.managed import artifact, build
-from lab.run import execute, parse
+from lab.run import execute, parse, response_digest
 
 
 class FakeServer(BaseHTTPRequestHandler):
@@ -22,10 +22,13 @@ class FakeServer(BaseHTTPRequestHandler):
         if self.headers.get("Authorization") != "Bearer test-secret":
             self.send_error(401)
             return
+        follow = len(data["messages"]) > 1
+        if follow and data["max_tokens"] != 512:
+            self.send_error(400)
+            return
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
-        follow = len(data["messages"]) > 1
         self.wfile.write(b": queued\n\n")
         time.sleep(0.02)
         text = "OK" if follow else "def ceil_div(n, d): return -(-n // d)"
@@ -75,6 +78,22 @@ class Runner(unittest.TestCase):
         self.addCleanup(s.shutdown)
         return ["--base-url", f"http://127.0.0.1:{s.server_port}/v1"]
 
+    def test_output_fidelity(self):
+        base = dict(
+            text="OK",
+            reasoning="x",
+            finish_reason="stop",
+            tool_calls=[dict(id="random", function=dict(name="a"))],
+        )
+        digest = response_digest(base)
+        base["tool_calls"][0]["id"] = "new"
+        self.assertEqual(response_digest(base), digest)
+        for key in base:
+            self.assertNotEqual(
+                response_digest({**base, key: [] if key == "tool_calls" else "new"}),
+                digest,
+            )
+
     def test_pipeline(self):
         args = parse(self.common + self.server() + ["--key-env", "KEY"])
         with patch.dict(os.environ, KEY="test-secret"):
@@ -88,6 +107,9 @@ class Runner(unittest.TestCase):
             json.loads(line)
             for line in (self.out / "requests.jsonl").read_text().splitlines()
         ]
+        self.assertTrue(
+            all(r["grade"]["passed"] and len(r["response_sha256"]) == 64 for r in rows)
+        )
         self.assertEqual(len({r["batch_id"] for r in rows}), 4)
         self.assertTrue(all(r["overlap_s"] > 0 for r in rows))
         for f in self.out.iterdir():

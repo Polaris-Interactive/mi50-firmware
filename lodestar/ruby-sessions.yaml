@@ -1,0 +1,43 @@
+# Evaluation only. Requires the session-aware panel, Beacon and separate server keys.
+deployments:
+  - name: qwen4-ruby-sessions
+    node: pol-ia-1
+    card: "0000:03:00.0"
+    kind: openai
+    image: ghcr.io/g0ldd1/ruby-gfx906@sha256:a963124dfd7d88000aacd3233291f0dd320b1ac869a6dc7d0954ffa8d4c63091
+    entrypoint: /usr/local/bin/g9-server
+    args: >-
+      /models/Qwen4-35B-A3B-GGUF/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+      --host 0.0.0.0 --port 8080 --ctx 114688 --slots 2 --batch-max 2 --kv f16 --mtp 2 --mtp-file none
+      --api-key-file /run/lodestar/ruby.key
+    env:
+      G9_CKPT_HOST_MB: "4096"
+      ROCBLAS_USE_HIPBLASLT: "0"
+    port: 8080
+    health_path: /health
+    slots: 2
+    pinned: false
+    idle_ttl_s: 1800
+    load_timeout_s: 600
+
+  - name: glimmer-ruby-sessions
+    node: pol-ia-1
+    card: "0000:08:00.0"
+    kind: openai
+    image: ghcr.io/g0ldd1/ruby-gfx906@sha256:a963124dfd7d88000aacd3233291f0dd320b1ac869a6dc7d0954ffa8d4c63091
+    entrypoint: /usr/local/bin/g9-server
+    args: >-
+      /models/Muse-Glimmer-1.5-30B-GGUF/Muse-Glimmer-1.5-30B-UD-Q4_K_XL.gguf
+      --host 0.0.0.0 --port 8080 --ctx 106496 --slots 2 --batch-max 2 --kv f16
+      --dflash-file /models/Muse-Glimmer-1.5-30B-GGUF/dflash-Muse-Glimmer-1.5-30B-Q4_K_M.gguf
+      --dflash-n-max 15
+      --api-key-file /run/lodestar/ruby.key
+    env:
+      G9_CKPT_HOST_MB: "4096"
+      ROCBLAS_USE_HIPBLASLT: "0"
+    port: 8080
+    health_path: /health
+    slots: 2
+    pinned: false
+    idle_ttl_s: 1800
+    load_timeout_s: 600

@@ -1,6 +1,6 @@
 import unittest
 
-from lab.workloads import extra, grade, messages
+from lab.workloads import check_turn, extra, grade, messages
 
 FIXED = """def prefill(row):
     t = row["timings"]
@@ -96,6 +96,24 @@ class WorkloadsTest(unittest.TestCase):
             with self.subTest(args=args):
                 call = {**CALL, "function": {"name": "get_weather", "arguments": args}}
                 self.check_grade("tool", False, calls=[call])
+
+    def test_repository_probe(self):
+        code = """with socket.socket() as sock:
+    sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+    sock.bind(('127.0.0.1', urlsplit(args.base_url).port))
+    sock.listen(1)"""
+        self.check_grade("repo", True, code)
+        self.check_grade("repo", False, code.replace("SO_REUSEADDR", "SO_REUSEPORT"))
+        self.check_grade("repo", False, code.split("    sock.listen")[0])
+        self.check_grade("repo", False, code + "\nexec(user_code)")
+        rsp = dict(text="ABORT", finish_reason="stop", tool_calls=[])
+        self.assertTrue(check_turn("repo", rsp, "followup")["passed"])
+        self.assertFalse(
+            check_turn("repo", dict(rsp, text="PROCEED"), "followup")["passed"]
+        )
+        self.assertFalse(
+            check_turn("repo", dict(rsp, finish_reason="length"), "followup")["passed"]
+        )
 
     def test_prose(self):
         self.check_grade("prose", None, "A page table maps virtual pages to frames.")

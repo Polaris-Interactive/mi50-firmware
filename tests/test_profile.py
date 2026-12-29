@@ -24,3 +24,28 @@ class Profiling(unittest.TestCase):
             f.write_text("invalid,csv\n")
             with self.assertRaises(ValueError):
                 rank([f], io.StringIO())
+
+    def test_request_window(self):
+        import gzip
+
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "trace.csv.gz"
+            with gzip.open(f, "wt") as trace:
+                trace.write(
+                    "Kernel_Name,Start_Timestamp,End_Timestamp\nload,0,500\ncompute,900,3000\n"
+                )
+            request = Path(d) / "requests.jsonl"
+            request.write_text(
+                '{"start_s":0.000001,"end_s":0.000002,"ttft_s":0.00000075}\n'
+            )
+            stream = io.StringIO()
+            rank([f], stream, request)
+            (row,) = csv.DictReader(io.StringIO(stream.getvalue()))
+            self.assertEqual(row["kernel"], "compute")
+            self.assertEqual(float(row["mean_us"]), 1.0)
+
+            for phase, expected in (("before-first", 0.75), ("after-first", 0.25)):
+                stream = io.StringIO()
+                rank([f], stream, request, phase)
+                (row,) = csv.DictReader(io.StringIO(stream.getvalue()))
+                self.assertEqual(float(row["mean_us"]), expected)

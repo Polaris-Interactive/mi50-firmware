@@ -1,0 +1,15 @@
+g9-gen: MTP head: built-in | depth 2 (--mtp), gap 0 (off), draft vocab 0 (full)
+fit: weights 24.6 GB + buffers 2.2 GB + KV 26 KiB a token x 4096 tokens: 26.9 of 34.3 GB free (most that fits: --ctx 287744)
+g9: no tune table loaded (built-in kernel choices)
+weights: 574 matrices + 336 arrays, 24.59 GB on the device, 18.7 s
+qwen4: n-gram table /srv/models/Qwen4-35B-A3B-GGUF/UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf, 11.52 GB (host mmap)
+qwen35: MTP head: built-in
+g9-gen: VRAM 25.9 of 34.3 GB in use
+g9-gen: --mtp decodes greedy (temp ignored)
+qwen35: draft head: ids below 98304 and the special tokens' rows 248000 .. 248127
+
+
+prefill 728 tokens 1.82 s (399.8 tok/s)   decode 674 tokens 2.99 s (225.5 tok/s)
+mtp depth 2: 154 cycles, 3.38 drafts accepted a cycle (168.8 %), 4.38 tokens a cycle; accepted-count histogram: 0 11 29 5 109 0 0 0
+spec: depth 2 in 149 of 154 cycles (adapt 1), draft vocab 98304 in 146; lookup (k >= 3) 134 cycles, 526 drafts, 481 accepted (91.4 %)
+qwen4 ple gather: 155 calls 1447 tokens 28.887 ms (0.0200 ms a token; max call 18.689 ms)

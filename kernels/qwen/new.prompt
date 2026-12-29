@@ -1,0 +1,1 @@
+Write a Python function merge_ranges(ranges) that returns disjoint sorted half-open intervals. Merge touching intervals. Reject reversed intervals, omit empty ones and include three short asserts. Return only Python code, no markdown.

@@ -1,0 +1,6 @@
+=== RUN   TestRubyLiveIsolation
+    ruby_test.go:140: request 1 prompt=905 cached=0
+    ruby_test.go:140: request 2 prompt=905 cached=904
+    ruby_test.go:140: request 3 prompt=905 cached=0
+--- PASS: TestRubyLiveIsolation (1.50s)
+PASS

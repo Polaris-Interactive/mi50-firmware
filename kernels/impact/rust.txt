@@ -1,0 +1,2 @@
+Write a Rust function for merging sorted iterators and include tests for equal keys.
+

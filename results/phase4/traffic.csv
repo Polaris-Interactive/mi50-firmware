@@ -1,0 +1,9 @@
+shape,path,calls,median_fetch_KiB,product_vgpr
+fc.weight,ruby,800,121762.0,88
+fc.weight,candidate,800,121719.875,48
+ffn_down,ruby,800,73059.125,88
+ffn_down,candidate,800,73033.25,48
+attn_output,ruby,800,14990.3125,88
+attn_output,candidate,800,14983.875,52
+attn_k,ruby,800,3764.25,88
+attn_k,candidate,800,3754.625,48

@@ -1,0 +1,5 @@
+task,target,clients,pairs,decode_pairs,median_decode_ratio,median_first_token_speedup,lost_passes,unknown_cache_pairs,substantial_reuse_pairs
+code,0,1,1,1,1.9707739491865974,3.9161663174480177,0,0,0
+edit,0,1,1,1,2.3179515497806644,4.187372285807746,0,0,0
+prose,0,1,1,1,2.0408178657865093,9.621294245901288,0,0,0
+tool,0,1,1,1,2.1694657732903644,3.844707390702212,0,0,0

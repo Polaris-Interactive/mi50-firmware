@@ -6,10 +6,12 @@ import os
 import signal
 import socket
 import subprocess
+import tempfile
 import threading
 import time
 import urllib.request
 from contextlib import contextmanager
+from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -31,11 +33,26 @@ def build(args, profile):
     common = ["--host", "127.0.0.1", "--port", str(port)]
     env = {"ROCR_VISIBLE_DEVICES": str(args.card), "ROCBLAS_USE_HIPBLASLT": "0"}
     method = profile.get("draft_method")
+    if "gl_slot_keep" in profile:
+        keep = profile["gl_slot_keep"]
+        if (
+            args.engine != "ruby"
+            or method != "dflash2"
+            or profile.get("model") != "glimmer"
+        ):
+            raise ValueError("Slot retention tuning requires Ruby Glimmer")
+        if type(keep) is not int or not 0 <= keep <= 100:
+            raise ValueError("Use a slot retention percentage between 0 and 100")
+        env["G9_GL_SLOT_KEEP"] = str(keep)
     draft = profile.get("draft_file")
     if spec and method == "dflash2":
         files.append(Path(draft))
     elif spec and method != "mtp":
         raise ValueError("Unknown draft method")
+    if args.engine != "ruby" and (
+        "kv" in profile or "batch_max" in profile or (method == "mtp" and draft)
+    ):
+        raise ValueError("Ruby tuning settings require Ruby")
     if args.engine == "ruby":
         root = Path("ruby")
         cmd = [
@@ -47,13 +64,34 @@ def build(args, profile):
             "--slots",
             str(slots),
         ]
+        if "checkpoint_mb" in profile:
+            budget = profile["checkpoint_mb"]
+            if type(budget) is not int or not 0 <= budget <= 4096:
+                raise ValueError("Use a host checkpoint budget between 0 and 4096 MiB")
+            env["G9_CKPT_HOST_MB"] = str(budget)
+        kv = profile.get("kv", "f16")
+        batch = profile.get("batch_max", slots)
+        if kv not in ("f16", "q8_0", "f16-q8_0" if method == "dflash2" else "tq4"):
+            raise ValueError("Unsupported KV type")
+        if type(batch) is not int or not slots <= batch <= 8:
+            raise ValueError("Ruby batch cap must cover slots and be at most 8")
+        cmd += ["--kv", kv, "--batch-max", str(batch)]
         if method == "dflash2":
+            if spec > 15:
+                raise ValueError("DFlash-2 supports at most 15 drafts")
             if spec:
                 cmd += ["--dflash-file", draft, "--dflash-n-max", str(spec)]
             else:
                 env["G9_GL_SPEC"] = "0"
         else:
-            cmd += ["--mtp", str(spec)]
+            if draft and spec:
+                files.append(Path(draft))
+            cmd += [
+                "--mtp",
+                str(spec),
+                "--mtp-file",
+                draft if spec and draft else "none",
+            ]
     elif args.engine == "llama.cpp":
         root = Path("mix")
         cmd = [
@@ -88,6 +126,21 @@ def build(args, profile):
     return root, cmd, env, files
 
 
+@lru_cache(maxsize=32)
+def _digest(path, identity):
+    # Reuse a full hash only inside one campaign while the inode is unchanged.
+    with path.open("rb") as f:
+        if path.suffix == ".gguf" and f.read(4) != b"GGUF":
+            raise ValueError(f"Invalid GGUF header: {path}")
+        f.seek(0)
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def _identity(path):
+    st = path.stat()
+    return st.st_dev, st.st_ino, st.st_size, st.st_mtime_ns, st.st_ctime_ns
+
+
 def artifact(path):
     if (
         not path.is_file()
@@ -97,12 +150,11 @@ def artifact(path):
         )
     ):
         raise ValueError(f"Missing or incomplete artifact: {path}")
-    with path.open("rb") as f:
-        if path.suffix == ".gguf" and f.read(4) != b"GGUF":
-            raise ValueError(f"Invalid GGUF header: {path}")
-        f.seek(0)
-        sha = hashlib.file_digest(f, "sha256").hexdigest()
-    return dict(path=str(path), bytes=path.stat().st_size, sha256=sha)
+    identity = _identity(path)
+    sha = _digest(path.resolve(), identity)
+    if identity != _identity(path):
+        raise ValueError(f"Artifact changed during verification: {path}")
+    return dict(path=str(path), bytes=identity[2], sha256=sha)
 
 
 def validate_card(gpu):
@@ -148,6 +200,13 @@ def launch(args, manifest):
         env_overrides=env,
         queued_clients=max(args.clients) > profile["slots"],
     )
+    if "sha256" in profile and profile["sha256"] != [
+        a["sha256"] for a in manifest["artifacts"]
+    ]:
+        raise ValueError("Engine or model digest does not match the campaign")
+    for table, expected in profile.get("engine_tables", {}).items():
+        if artifact(Path(table))["sha256"] != expected:
+            raise ValueError(f"Engine tuning table changed: {table}")
     if args.trace:
         (tracer,) = list(Path("mix").glob("opt/rocm/core-*/bin/rocprofv3"))
         cmd = [
@@ -163,12 +222,35 @@ def launch(args, manifest):
         manifest["trace_command"] = cmd
     sensor = validate_card(gpu)
     with socket.socket() as sock:
+        # Permit a previous benchmark's TIME_WAIT sockets, never a live listener.
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         sock.bind(("127.0.0.1", urlsplit(args.base_url).port))
+        sock.listen(1)
     stop = threading.Event()
-    with (args.out / "server.log").open("x") as log:
+    with (args.out / "server.log").open("x") as log, tempfile.TemporaryFile() as secret:
+        fds = ()
+        health = args.base_url + "/models"
+        if profile.get("ruby_sessions"):
+            if (
+                args.engine != "ruby"
+                or args.trace
+                or not getattr(args, "ruby_api_key", None)
+            ):
+                raise ValueError(
+                    "Scoped sessions require an ephemeral Ruby key and no trace"
+                )
+            secret.write(args.ruby_api_key.encode("ascii"))
+            secret.seek(0)
+            fds = (secret.fileno(),)
+            cmd.extend(["--api-key-file", f"/proc/self/fd/{secret.fileno()}"])
+            health = args.base_url.removesuffix("/v1") + "/health"
         proc = subprocess.Popen(
             cmd,
-            env={**os.environ, **env},
+            env={
+                **{k: v for k, v in os.environ.items() if not k.startswith("G9_")},
+                **env,
+            },
+            pass_fds=fds,
             stdout=log,
             stderr=log,
             start_new_session=True,
@@ -203,9 +285,7 @@ def launch(args, manifest):
                 if time.monotonic() > deadline:
                     raise TimeoutError("Server startup timed out")
                 try:
-                    with urllib.request.urlopen(
-                        args.base_url + "/models", timeout=2
-                    ) as r:
+                    with urllib.request.urlopen(health, timeout=2) as r:
                         if r.status == 200:
                             break
                 except OSError:

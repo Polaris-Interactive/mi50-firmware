@@ -35,7 +35,7 @@ def parse(argv=None):
     p.add_argument(
         "--tasks",
         nargs="+",
-        choices=["edit", "code", "prose", "tool"],
+        choices=["edit", "code", "prose", "tool", "repo"],
         default=["edit", "code", "prose", "tool"],
     )
     p.add_argument("--repeat", type=int, default=5)
@@ -109,6 +109,15 @@ def save(path, obj):
     tmp.replace(path)
 
 
+def response_digest(rsp):
+    """Fingerprint model output without retaining text or server-generated IDs."""
+    payload = {k: rsp[k] for k in ("text", "reasoning", "finish_reason")}
+    payload["tool_calls"] = [
+        {k: v for k, v in call.items() if k != "id"} for call in rsp["tool_calls"]
+    ]
+    return hashlib.sha256(encode(payload).encode()).hexdigest()
+
+
 def batch(args, call, requests, task, depth, run, state):
     n = len(requests)
     sync = threading.Barrier(n, timeout=30)
@@ -119,7 +128,7 @@ def batch(args, call, requests, task, depth, run, state):
         start = time.monotonic()
         rsp = call(msg, task if state == "cold" else None)
         end = time.monotonic()
-        grade = workloads.grade(task, rsp) if state == "cold" else {"passed": None}
+        grade = workloads.check_turn(task, rsp, state)
         assistant = {"role": "assistant", "content": rsp["text"]}
         if rsp["reasoning"]:
             assistant["reasoning_content"] = rsp["reasoning"]
@@ -129,6 +138,8 @@ def batch(args, call, requests, task, depth, run, state):
         }
         row.update(
             agent=agent,
+            response_sha256=response_digest(rsp),
+            answer_sha256=response_digest({**rsp, "reasoning": ""}),
             grade=grade,
             start_s=start,
             end_s=end,
@@ -136,7 +147,7 @@ def batch(args, call, requests, task, depth, run, state):
         )
         return row, msg + [
             assistant,
-            {"role": "user", "content": "Acknowledge this answer with OK."},
+            {"role": "user", "content": workloads.followup(task)},
         ]
 
     with concurrent.futures.ThreadPoolExecutor(n) as pool:
@@ -189,7 +200,7 @@ def execute(args):
             args.base_url,
             args.model,
             msg,
-            args.max_tokens if task else 16,
+            args.max_tokens if task or len(msg) > 1 else min(args.max_tokens, 16),
             timeout=args.timeout,
             api_key=key,
             extra=extra,

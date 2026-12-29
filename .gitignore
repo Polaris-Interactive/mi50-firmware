@@ -1,4 +1,71 @@
+# Python environments, bytecode and local test output
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Local credentials and host overrides
+.env
+.env.*
+!.env.example
+.envrc
+secrets/
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# Model downloads and local inference engines
+*.gguf
+*.safetensors
+*.onnx
+*.pt
+*.pth
+/models/
+/ruby/
+/mix/
+/ruby-gfx906*/
+/llama.cpp/
+
+# HIP, CMake and native build products
+build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+*.o
+*.a
+*.so
+*.so.*
+*.dylib
+*.hsaco
+*.hipfb
+*.dSYM/
+
+# Keep raw trials local. Reviewed logs and traces belong in results/.
 runs/
+/trial/
+/cache/
+*.log
+*.out
+*.rpd
+*.pftrace
+kernels.csv
+kernels.csv.gz
+!/results/**/*.log
+!/results/**/*.out
+!/results/**/kernels.csv.gz
+
+# Editor and OS files
+.DS_Store
+._*
+.idea/
+.vscode/
+*.swp
+*~
